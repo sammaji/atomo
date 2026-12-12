@@ -1,0 +1,132 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.os",
+  "version": "0.1.0",
+  "displayName": "OS Integration",
+  "description": "Open with the default app, reveal in the file manager, Open With… openers, terminal here, and platform places and volumes.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "dependencies": { "atomo.types": "^0.1.0" },
+  "extensionPoints": {
+    "openers": {
+      "description": "\"Open With…\" applications. Ranked by how specifically their selector matches the selection, then priority, then tier; the user's `os.openers.associations` win. Openers whose app is not installed are hidden.",
+      "resolution": "ranked",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "label", "selector", "app"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "label": { "type": "string", "minLength": 1 },
+            "icon": { "type": "string" },
+            "selector": { "type": "object" },
+            "priority": { "enum": ["default", "option", "fallback"] },
+            "app": {
+              "type": "object",
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "macos": { "type": "string", "minLength": 1, "description": "Bundle ID (com.microsoft.VSCode) or an absolute .app path" },
+                "windows": { "type": "string", "minLength": 1, "description": "Executable name on PATH or an absolute path" },
+                "linux": { "type": "string", "minLength": 1, "description": "Desktop file ID (code.desktop) or a binary name on PATH" }
+              }
+            },
+            "args": { "type": "array", "items": { "type": "string" }, "description": "Extra arguments placed before the paths (after --args for macOS bundles)" }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.os.open",
+        "title": "Open",
+        "category": "File",
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confirmExecute": { "type": "boolean", "description": "The user confirmed launching programs or scripts in the selection" },
+            "confirmMany": { "type": "boolean", "description": "The user confirmed opening many items at once" }
+          }
+        }
+      },
+      { "id": "atomo.os.reveal", "title": "Reveal in File Manager", "category": "File" },
+      {
+        "id": "atomo.os.openWith",
+        "title": "Open With…",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["app"],
+          "properties": {
+            "app": { "type": "string", "description": "An opener ID from os.openers" },
+            "confirmMany": { "type": "boolean" }
+          }
+        }
+      },
+      { "id": "atomo.os.openTerminal", "title": "Open in Terminal", "category": "File" }
+    ],
+    "settings": {
+      "os.openers.associations": {
+        "type": "object",
+        "additionalProperties": { "type": "string" },
+        "default": {},
+        "description": "Preferred \"Open With…\" opener per glob, e.g. {\"*.md\": \"atomo.os.vscode\"}. Wins over selector ranking."
+      }
+    },
+    "atomo.os/openers": [
+      {
+        "id": "atomo.os.vscode",
+        "label": "Visual Studio Code",
+        "icon": "code",
+        "selector": { "kinds": ["file"], "mimeTypes": ["text/*", "application/json", "application/xml", "application/yaml", "application/toml", "application/x-shellscript"] },
+        "priority": "option",
+        "app": { "macos": "com.microsoft.VSCode", "windows": "code", "linux": "code" }
+      },
+      {
+        "id": "atomo.os.vscode.folder",
+        "label": "Visual Studio Code",
+        "icon": "code",
+        "selector": { "kinds": ["directory"] },
+        "priority": "option",
+        "app": { "macos": "com.microsoft.VSCode", "windows": "code", "linux": "code" }
+      },
+      {
+        "id": "atomo.os.textedit",
+        "label": "TextEdit",
+        "selector": { "kinds": ["file"], "mimeTypes": ["text/*", "application/rtf"] },
+        "priority": "option",
+        "app": { "macos": "com.apple.TextEdit" }
+      },
+      {
+        "id": "atomo.os.preview",
+        "label": "Preview",
+        "selector": { "kinds": ["file"], "mimeTypes": ["image/*", "application/pdf"] },
+        "priority": "option",
+        "app": { "macos": "com.apple.Preview" }
+      },
+      {
+        "id": "atomo.os.notepad",
+        "label": "Notepad",
+        "selector": { "kinds": ["file"], "mimeTypes": ["text/*"] },
+        "priority": "option",
+        "app": { "windows": "notepad.exe" }
+      },
+      {
+        "id": "atomo.os.gnome-text-editor",
+        "label": "Text Editor",
+        "selector": { "kinds": ["file"], "mimeTypes": ["text/*"] },
+        "priority": "option",
+        "app": { "linux": "org.gnome.TextEditor.desktop" }
+      }
+    ]
+  }
+}

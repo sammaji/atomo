@@ -1,0 +1,9 @@
+/target
+node_modules
+dist
+.DS_Store
+*.log
+/crates/atomo-app/gen
+# Built sandbox bundles of samples and examples (`pnpm --dir <dir> build`)
+/samples/*/frontend/
+/examples/*/frontend/

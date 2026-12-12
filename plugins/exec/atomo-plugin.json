@@ -1,0 +1,12 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.exec",
+  "version": "0.1.0",
+  "displayName": "Program Runner",
+  "description": "Runs the programs a plugin declares (`exec` permission, user consent), without a shell, with a scrubbed environment, output caps and a timeout.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "dependencies": { "atomo.vfs": "^0.1.0" }
+}

@@ -1,0 +1,29 @@
+/* Markdown typography: the renderer emits plain elements, styled here by
+   descendant selectors (Tailwind has no prose plugin in this build). */
+.atomo-md-doc { max-width: 760px; margin: 0 auto; padding: 20px 28px 32px; line-height: 1.6; color: var(--foreground); overflow-wrap: anywhere; font-size: 0.875rem; }
+.atomo-md.compact .atomo-md-doc { padding: 10px 14px; font-size: 0.75rem; }
+.atomo-md-doc h1, .atomo-md-doc h2 { border-bottom: 1px solid var(--border); padding-bottom: 0.25em; }
+.atomo-md-doc h1 { font-size: 1.75em; font-weight: 600; letter-spacing: -0.01em; margin: 0.4em 0 0.5em; }
+.atomo-md-doc h2 { font-size: 1.35em; font-weight: 600; margin: 1.2em 0 0.5em; }
+.atomo-md-doc h3 { font-size: 1.15em; font-weight: 600; margin: 1.1em 0 0.4em; }
+.atomo-md-doc h4, .atomo-md-doc h5, .atomo-md-doc h6 { font-size: 1em; font-weight: 600; margin: 1em 0 0.3em; }
+.atomo-md-doc p, .atomo-md-doc ul, .atomo-md-doc ol, .atomo-md-doc blockquote, .atomo-md-doc pre, .atomo-md-doc .md-table { margin: 0 0 0.85em; }
+.atomo-md-doc ul, .atomo-md-doc ol { padding-left: 1.6em; }
+.atomo-md-doc ul { list-style: disc; }
+.atomo-md-doc ol { list-style: decimal; }
+.atomo-md-doc li + li { margin-top: 0.2em; }
+.atomo-md-doc li.md-task { list-style: none; margin-left: -1.4em; }
+.atomo-md-doc li.md-task input { margin-right: 0.45em; vertical-align: middle; }
+.atomo-md-doc strong { font-weight: 600; }
+.atomo-md-doc code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--muted); border-radius: 4px; padding: 0.1em 0.35em; color: var(--code); }
+.atomo-md-doc pre { background: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; overflow: auto; }
+.atomo-md-doc pre code { background: none; padding: 0; color: var(--foreground); white-space: pre; }
+.atomo-md-doc blockquote { border-left: 3px solid var(--border); padding-left: 14px; color: var(--muted-foreground); margin-left: 0; }
+.atomo-md-doc hr { border: 0; border-top: 1px solid var(--border); margin: 1.4em 0; }
+.atomo-md-doc .md-table { overflow-x: auto; }
+.atomo-md-doc table { border-collapse: collapse; font-size: 0.95em; }
+.atomo-md-doc th, .atomo-md-doc td { border: 1px solid var(--border); padding: 4px 10px; }
+.atomo-md-doc th { background: var(--muted); font-weight: 600; }
+.atomo-md-doc .md-link { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.atomo-md-doc .md-link.inert { cursor: default; color: var(--muted-foreground); }
+.atomo-md-doc .md-image { color: var(--muted-foreground); font-style: italic; }

@@ -1,0 +1,34 @@
+[package]
+name = "atomo-thumbnails"
+description = "Thumbnail pipeline: cache keys, memory and disk caches, ranked generators, OS fallback."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+atomo-kernel.workspace = true
+atomo-preview.workspace = true
+atomo-protocol.workspace = true
+atomo-types.workspace = true
+atomo-vfs.workspace = true
+image.workspace = true
+md-5.workspace = true
+moka.workspace = true
+parking_lot.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["process", "fs"] }
+tokio-util.workspace = true
+ts-rs.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+atomo-fs-memory.workspace = true
+tokio = { workspace = true, features = ["test-util"] }

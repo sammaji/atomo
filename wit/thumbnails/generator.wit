@@ -1,0 +1,44 @@
+/// Thumbnail generators. Version 0.x is "proposed".
+package atomo:thumbnails@0.1.0;
+
+interface generator {
+  use atomo:core/types@0.1.0.{entry};
+  use atomo:host/blobs@0.1.0.{blob};
+
+  enum image-format { png, webp, jpeg, rgba8 }
+
+  /// Fit the result into `max-width`×`max-height` device pixels.
+  record request {
+    item: entry,
+    max-width: u32,
+    max-height: u32,
+    scale: f32,
+  }
+
+  /// `rgba8`: `data` is `width * height * 4` bytes, row-major, straight alpha.
+  record image {
+    width: u32,
+    height: u32,
+    format: image-format,
+    data: list<u8>,
+  }
+
+  variant thumbnail-error {
+    /// Not this generator's format: the next ranked generator is tried.
+    unsupported-format,
+    corrupt(string),
+    too-large,
+    cancelled,
+  }
+
+  /// Pure: the same content gives the same image. `content` is valid for
+  /// this call only.
+  generate: func(req: request, content: borrow<blob>) -> result<image, thumbnail-error>;
+}
+
+/// The whole permission set of a thumbnailer: logging (and the blob it is
+/// handed). No fs, no net, no clock beyond what WASI std needs.
+world thumbnailer {
+  import atomo:host/log@0.1.0;
+  export generator;
+}

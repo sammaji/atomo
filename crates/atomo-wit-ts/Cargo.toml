@@ -1,0 +1,10 @@
+[package]
+name = "atomo-wit-ts"
+description = "Generates the TypeScript types of the WIT packages (`wit/` → `packages/sdk/src/wit/`); `cargo test -p atomo-wit-ts` regenerates them."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wit-parser.workspace = true

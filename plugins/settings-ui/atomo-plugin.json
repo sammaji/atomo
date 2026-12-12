@@ -1,0 +1,44 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.settings-ui",
+  "version": "0.1.0",
+  "displayName": "Settings Editor",
+  "description": "The Settings tab: a page per plugin, generated from its setting schemas, with staged edits that restart the plugin when saved.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.settings-ui.show",
+        "title": "Settings",
+        "category": "Preferences",
+        "handler": "frontend",
+        "icon": "settings",
+        "args": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "string",
+              "title": "Page",
+              "description": "general, or the ID of a plugin with settings"
+            }
+          }
+        }
+      }
+    ],
+    "atomo.workbench/tabs": [
+      {
+        "id": "atomo.settings-ui.settings",
+        "title": "Settings",
+        "icon": "settings"
+      }
+    ]
+  }
+}

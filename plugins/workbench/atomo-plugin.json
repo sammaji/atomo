@@ -1,0 +1,1063 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.workbench",
+  "version": "0.1.0",
+  "displayName": "Workbench",
+  "description": "The window model (tabs, history, selection) and the extension points the UI is assembled from: layouts, views, tabs, menus, keybindings, toolbars, status bar and location views.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "services": {
+    "provides": [
+      {
+        "id": "atomo.workbench/model@1"
+      }
+    ]
+  },
+  "extensionPoints": {
+    "layouts": {
+      "description": "Root layouts; exactly one is active (setting workbench.layout). The plugin registers the component with ctx.views.register(id, …).",
+      "resolution": "exclusive",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "views": {
+      "description": "Views, panels and inspector sections rendered into a layout slot.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "slot"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "slot": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "tabs": {
+      "description": "Kinds of tab a plugin can open with ctx.workbench.openTab({ view }) or the atomo.workbench.openTab command. The plugin registers the tab view with ctx.views.register(id, …).",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string",
+              "description": "The command that opens this tab type on a resource. When a restored tab has lost access to its resource, the shell offers it to grant access again."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "locationViews": {
+      "description": "View modes for a location: list, grid, columns, gallery.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "menus": {
+      "description": "Menu items by menu ID: resource/context, location/context, tab/context, or any submenu ID.",
+      "resolution": "all",
+      "schema": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "submenu": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "order": {
+                "type": "number"
+              },
+              "when": {
+                "type": "string"
+              },
+              "args": {}
+            },
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "command"
+                ]
+              },
+              {
+                "required": [
+                  "submenu",
+                  "title"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "keybindings": {
+      "description": "Keybindings merged over the base keymap; later wins.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "command"
+          ],
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            },
+            "mac": {
+              "type": "string"
+            },
+            "win": {
+              "type": "string"
+            },
+            "linux": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            },
+            "args": {}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "keymaps": {
+      "description": "Base keymaps; exactly one is active (setting workbench.keymap).",
+      "resolution": "exclusive",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label",
+            "bindings"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "extends": {
+              "type": "string"
+            },
+            "bindings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "command"
+                ],
+                "properties": {
+                  "command": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  },
+                  "mac": {
+                    "type": "string"
+                  },
+                  "win": {
+                    "type": "string"
+                  },
+                  "linux": {
+                    "type": "string"
+                  },
+                  "when": {
+                    "type": "string"
+                  },
+                  "args": {}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "statusBarItems": {
+      "description": "Status bar items: text (with ${context.key} interpolation), a command, or a registered component.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "alignment"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            },
+            "args": {},
+            "alignment": {
+              "enum": [
+                "left",
+                "right"
+              ]
+            },
+            "priority": {
+              "type": "number"
+            },
+            "when": {
+              "type": "string"
+            },
+            "component": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "toolbarItems": {
+      "description": "Toolbar items: command buttons or registered components, grouped navigation | location | view | search.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "command": {
+              "type": "string"
+            },
+            "args": {},
+            "title": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "group": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "when": {
+              "type": "string"
+            },
+            "component": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "sidebarSections": {
+      "description": "Sidebar sections: declarative items, or a registered component (component: true).",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "order": {
+              "type": "number"
+            },
+            "when": {
+              "type": "string"
+            },
+            "component": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string"
+                  },
+                  "command": {
+                    "type": "string"
+                  },
+                  "args": {}
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "sidebarItems": {
+      "description": "Rows in the sidebar's Extensions group, nested with children. A row runs its command (with args, as a click) or opens its uri; resource hands the command the folder you are in (location) or your home folder (home).",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/item"
+        },
+        "$defs": {
+          "item": {
+            "type": "object",
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "icon": {
+                "type": "string"
+              },
+              "tooltip": {
+                "type": "string"
+              },
+              "when": {
+                "type": "string"
+              },
+              "order": {
+                "type": "number"
+              },
+              "command": {
+                "type": "string"
+              },
+              "args": {},
+              "resource": {
+                "enum": [
+                  "location",
+                  "home"
+                ]
+              },
+              "uri": {
+                "type": "string"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/item"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.workbench.goBack",
+        "title": "Back",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "back",
+        "enablement": "pane.canGoBack"
+      },
+      {
+        "id": "atomo.workbench.goForward",
+        "title": "Forward",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "forward",
+        "enablement": "pane.canGoForward"
+      },
+      {
+        "id": "atomo.workbench.goUp",
+        "title": "Enclosing Folder",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "up",
+        "enablement": "tab.kind == 'location' && !pane.location.isRoot"
+      },
+      {
+        "id": "atomo.workbench.goHome",
+        "title": "Home",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "home"
+      },
+      {
+        "id": "atomo.workbench.goTo",
+        "title": "Go to Location…",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "search",
+        "args": {
+          "type": "object",
+          "title": "Go to location",
+          "required": [
+            "location"
+          ],
+          "properties": {
+            "location": {
+              "type": "string",
+              "title": "Location",
+              "description": "A path (/Users/me, ~/Documents) or a URI (zip:file:///tmp/a.zip!/)",
+              "format": "path"
+            }
+          }
+        }
+      },
+      {
+        "id": "atomo.workbench.navigate",
+        "title": "Navigate to URI",
+        "category": "Go",
+        "handler": "frontend",
+        "args": {
+          "type": "object",
+          "required": [
+            "uri"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "newTab": {
+              "type": "boolean"
+            }
+          }
+        },
+        "hidden": true
+      },
+      {
+        "id": "atomo.workbench.open",
+        "title": "Open",
+        "category": "File",
+        "handler": "frontend",
+        "icon": "external",
+        "enablement": "selection.count >= 1"
+      },
+      {
+        "id": "atomo.workbench.openExternally",
+        "title": "Open in Default App",
+        "category": "File",
+        "handler": "frontend",
+        "icon": "external",
+        "enablement": "selection.count >= 1 && !selection.allFolders"
+      },
+      {
+        "id": "atomo.workbench.openInNewTab",
+        "title": "Open in New Tab",
+        "category": "File",
+        "handler": "frontend",
+        "icon": "plus",
+        "enablement": "selection.count == 1 && selection.allFolders"
+      },
+      {
+        "id": "atomo.workbench.copyPath",
+        "title": "Copy Path",
+        "category": "File",
+        "handler": "frontend",
+        "icon": "copy",
+        "enablement": "tab.kind == 'location' && (selection.count >= 1 || pane.location != '')"
+      },
+      {
+        "id": "atomo.workbench.newTab",
+        "title": "New Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "icon": "plus"
+      },
+      {
+        "id": "atomo.workbench.openTab",
+        "title": "Open Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "icon": "plus",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "type": "string",
+              "description": "An atomo.workbench/tabs contribution ID; omit for a location tab"
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "title": {
+              "type": "string"
+            },
+            "state": {}
+          }
+        }
+      },
+      {
+        "id": "atomo.workbench.closeTab",
+        "title": "Close Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "icon": "close"
+      },
+      {
+        "id": "atomo.workbench.closeOtherTabs",
+        "title": "Close Other Tabs",
+        "category": "Window",
+        "handler": "frontend",
+        "enablement": "tabs.count > 1"
+      },
+      {
+        "id": "atomo.workbench.reopenClosedTab",
+        "title": "Reopen Closed Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "icon": "history"
+      },
+      {
+        "id": "atomo.workbench.nextTab",
+        "title": "Show Next Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "enablement": "tabs.count > 1"
+      },
+      {
+        "id": "atomo.workbench.previousTab",
+        "title": "Show Previous Tab",
+        "category": "Window",
+        "handler": "frontend",
+        "enablement": "tabs.count > 1"
+      },
+      {
+        "id": "atomo.workbench.toggleHidden",
+        "title": "Show Hidden Files",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "eye"
+      },
+      {
+        "id": "atomo.workbench.toggleDirectoriesFirst",
+        "title": "Folders First",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "sort-asc"
+      },
+      {
+        "id": "atomo.workbench.refresh",
+        "title": "Refresh",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "refresh",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.selectAll",
+        "title": "Select All",
+        "category": "Edit",
+        "handler": "frontend",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.selectNone",
+        "title": "Select None",
+        "category": "Edit",
+        "handler": "frontend",
+        "enablement": "selection.count >= 1"
+      },
+      {
+        "id": "atomo.workbench.invertSelection",
+        "title": "Invert Selection",
+        "category": "Edit",
+        "handler": "frontend",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.setViewMode",
+        "title": "Set View Mode",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "list",
+        "args": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "title": "View mode",
+              "description": "A location view ID (atomo.view-list) or its mode (list, grid)"
+            }
+          }
+        },
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.viewAsList",
+        "title": "View as List",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "list",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.viewAsGrid",
+        "title": "View as Icons",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "grid",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.sortBy",
+        "title": "Sort By",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "sort-asc",
+        "args": {
+          "type": "object",
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "key": {
+              "enum": [
+                "name",
+                "size",
+                "modified",
+                "kind"
+              ],
+              "title": "Sort key"
+            },
+            "direction": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        },
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.toggleSortDirection",
+        "title": "Reverse Sort Order",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "sort-desc",
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.toggleSidebar",
+        "title": "Toggle Sidebar",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "sidebar"
+      },
+      {
+        "id": "atomo.workbench.toggleInspector",
+        "title": "Toggle Inspector",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "inspector"
+      },
+      {
+        "id": "atomo.workbench.togglePanel",
+        "title": "Toggle Panel",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "panel"
+      },
+      {
+        "id": "atomo.workbench.focusLocation",
+        "title": "Focus Location Bar",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "pencil"
+      },
+      {
+        "id": "atomo.workbench.focusList",
+        "title": "Focus File List",
+        "category": "View",
+        "handler": "frontend",
+        "hidden": true,
+        "enablement": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.workbench.showPalette",
+        "title": "Show Command Palette",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "command"
+      }
+    ],
+    "settings": {
+      "workbench.layout": {
+        "type": "string",
+        "default": "atomo.layout-default",
+        "title": "Layout",
+        "description": "The active layout contribution (atomo.workbench/layouts)."
+      },
+      "workbench.slots": {
+        "type": "object",
+        "default": {},
+        "title": "Slot overrides",
+        "description": "Hide, move and reorder slot contributions: { \"<slot>\": { \"order\": [ids], \"hidden\": [ids] } }. IDs are contribution or plugin IDs."
+      },
+      "workbench.keymap": {
+        "type": "string",
+        "default": "atomo.keymap-default.default",
+        "title": "Base keymap"
+      },
+      "workbench.keybindings": {
+        "type": "array",
+        "default": [],
+        "title": "User keybindings",
+        "description": "Extra bindings ({command, key, when?, args?}); prefix the command with - to remove a default."
+      },
+      "workbench.showHidden": {
+        "type": "boolean",
+        "default": false,
+        "title": "Show hidden files"
+      },
+      "workbench.directoriesFirst": {
+        "type": "boolean",
+        "default": true,
+        "title": "Folders first"
+      },
+      "workbench.defaultViewMode": {
+        "type": "string",
+        "default": "atomo.view-list",
+        "title": "Default view",
+        "description": "Location view used for folders without saved view settings."
+      },
+      "workbench.restoreSession": {
+        "type": "boolean",
+        "default": true,
+        "title": "Restore tabs on launch"
+      }
+    },
+    "atomo.workbench/toolbarItems": [
+      {
+        "id": "atomo.workbench.back",
+        "command": "atomo.workbench.goBack",
+        "icon": "back",
+        "group": "navigation",
+        "order": 1
+      },
+      {
+        "id": "atomo.workbench.forward",
+        "command": "atomo.workbench.goForward",
+        "icon": "forward",
+        "group": "navigation",
+        "order": 2
+      },
+      {
+        "id": "atomo.workbench.up",
+        "command": "atomo.workbench.goUp",
+        "icon": "up",
+        "group": "navigation",
+        "order": 3
+      }
+    ],
+    "atomo.workbench/menus": {
+      "resource/context": [
+        {
+          "command": "atomo.workbench.open",
+          "group": "navigation",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.openExternally",
+          "group": "navigation",
+          "order": 1.5,
+          "when": "selection.commonMimeGroup == 'archive' && pane.location.scheme == 'file'"
+        },
+        {
+          "command": "atomo.workbench.openInNewTab",
+          "group": "navigation",
+          "order": 2,
+          "when": "selection.count == 1 && selection.allFolders"
+        },
+        {
+          "command": "atomo.workbench.copyPath",
+          "group": "6_copypath",
+          "order": 1
+        },
+        {
+          "submenu": "atomo.workbench.viewAs",
+          "title": "View As",
+          "group": "8_view",
+          "order": 1
+        }
+      ],
+      "location/context": [
+        {
+          "command": "atomo.workbench.refresh",
+          "group": "navigation",
+          "order": 1
+        },
+        {
+          "submenu": "atomo.workbench.viewAs",
+          "title": "View As",
+          "group": "8_view",
+          "order": 1
+        },
+        {
+          "submenu": "atomo.workbench.sortBy",
+          "title": "Sort By",
+          "group": "8_view",
+          "order": 2
+        },
+        {
+          "command": "atomo.workbench.toggleHidden",
+          "group": "8_view",
+          "order": 3
+        },
+        {
+          "command": "atomo.workbench.copyPath",
+          "group": "6_copypath",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.selectAll",
+          "group": "9_select",
+          "order": 1
+        }
+      ],
+      "atomo.workbench.viewAs": [
+        {
+          "command": "atomo.workbench.viewAsList",
+          "title": "List",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.viewAsGrid",
+          "title": "Icons",
+          "order": 2
+        }
+      ],
+      "atomo.workbench.sortBy": [
+        {
+          "command": "atomo.workbench.sortBy",
+          "title": "Name",
+          "args": {
+            "key": "name"
+          },
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.sortBy",
+          "title": "Size",
+          "args": {
+            "key": "size"
+          },
+          "order": 2
+        },
+        {
+          "command": "atomo.workbench.sortBy",
+          "title": "Date Modified",
+          "args": {
+            "key": "modified"
+          },
+          "order": 3
+        },
+        {
+          "command": "atomo.workbench.sortBy",
+          "title": "Kind",
+          "args": {
+            "key": "kind"
+          },
+          "order": 4
+        },
+        {
+          "command": "atomo.workbench.toggleSortDirection",
+          "group": "2_direction",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.toggleDirectoriesFirst",
+          "group": "2_direction",
+          "order": 2
+        }
+      ],
+      "tab/context": [
+        {
+          "command": "atomo.workbench.newTab",
+          "group": "1_new",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.closeTab",
+          "group": "2_close",
+          "order": 1
+        },
+        {
+          "command": "atomo.workbench.closeOtherTabs",
+          "group": "2_close",
+          "order": 2
+        },
+        {
+          "command": "atomo.workbench.reopenClosedTab",
+          "group": "1_new",
+          "order": 2
+        }
+      ]
+    }
+  }
+}

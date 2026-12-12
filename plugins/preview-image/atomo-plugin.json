@@ -1,0 +1,78 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview-image",
+  "version": "0.1.0",
+  "displayName": "Image Preview",
+  "description": "Previews images (incl. SVG, always as <img>) with fit/actual size; formats the webview can't decode fall back to a large thumbnail.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.preview/previewers": [
+      {
+        "id": "atomo.preview-image",
+        "title": "Image",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "extensions": [
+            "jpg",
+            "jpeg",
+            "jpe",
+            "jfif",
+            "png",
+            "apng",
+            "gif",
+            "webp",
+            "avif",
+            "bmp",
+            "dib",
+            "ico",
+            "cur",
+            "svg",
+            "svgz",
+            "heic",
+            "heif",
+            "tif",
+            "tiff",
+            "jxl",
+            "psd",
+            "cr2",
+            "cr3",
+            "nef",
+            "arw",
+            "dng",
+            "raf",
+            "orf",
+            "rw2"
+          ],
+          "mimeTypes": [
+            "image/*"
+          ]
+        },
+        "priority": "default",
+        "surfaces": [
+          "pane",
+          "quicklook",
+          "tab"
+        ],
+        "render": "in-realm",
+        "streaming": true
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview-image",
+        "title": "Image",
+        "slot": "atomo.preview.previewers"
+      }
+    ]
+  }
+}

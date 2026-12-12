@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-kernel-subscribe"
+description = "Enables the kernel_subscribe command without any pre-configured scope."
+commands.allow = ["kernel_subscribe"]
+
+[[permission]]
+identifier = "deny-kernel-subscribe"
+description = "Denies the kernel_subscribe command without any pre-configured scope."
+commands.deny = ["kernel_subscribe"]

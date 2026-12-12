@@ -1,0 +1,60 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.layout-default",
+  "version": "0.1.0",
+  "displayName": "Default Layout",
+  "description": "The default window layout: toolbar with path bar, sidebar, tabs, inspector, panel and status bar, all filled from slot contributions.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "contributes": {
+    "atomo.workbench/layouts": [
+      {
+        "id": "atomo.layout-default",
+        "title": "Default",
+        "description": "Sidebar, tabs, inspector, panel and status bar."
+      }
+    ],
+    "atomo.workbench/toolbarItems": [
+      {
+        "id": "atomo.layout-default.pathBar",
+        "group": "location",
+        "order": 1,
+        "component": true,
+        "title": "Location"
+      },
+      {
+        "id": "atomo.layout-default.viewMode",
+        "group": "view",
+        "order": 1,
+        "component": true,
+        "title": "View mode",
+        "when": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.layout-default.filter",
+        "group": "search",
+        "order": 1,
+        "component": true,
+        "title": "Filter",
+        "when": "tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.layout-default.inspector",
+        "command": "atomo.workbench.toggleInspector",
+        "icon": "inspector",
+        "group": "view",
+        "order": 6
+      }
+    ]
+  }
+}

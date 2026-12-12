@@ -1,0 +1,67 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.thumbnails",
+  "version": "0.1.0",
+  "displayName": "Thumbnails",
+  "description": "Thumbnail pipeline: cache keys, memory and disk caches, ranked generators, OS fallback.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "dependencies": {
+    "atomo.vfs": "^0.1.0",
+    "atomo.types": "^0.1.0"
+  },
+  "extensionPoints": {
+    "generators": {
+      "description": "Thumbnail generators. Ranked per file by their selector, then priority, then tier; a generator that can't handle a file passes it to the next one. Results are keyed by generator ID and version, cached, and served as atomo-thumb URLs.",
+      "resolution": "ranked",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "selector"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "selector": { "type": "object" },
+            "priority": { "enum": ["default", "option", "fallback"] },
+            "maxSize": { "type": "integer", "minimum": 0, "description": "Largest input in bytes; bigger files go to the next generator." }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "settings": {
+      "thumbnails.diskCacheMaxBytes": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 536870912,
+        "description": "Size cap of the on-disk thumbnail cache; least recently used thumbnails are evicted beyond it."
+      }
+    },
+    "atomo.thumbnails/generators": [
+      {
+        "id": "atomo.thumbnails.image",
+        "selector": {
+          "kinds": ["file"],
+          "extensions": ["jpg", "jpeg", "jpe", "jfif", "png", "apng", "gif", "webp", "bmp", "dib", "tif", "tiff", "ico", "cur", "qoi", "tga", "pnm", "pbm", "pgm", "ppm", "pam"],
+          "mimeTypes": ["image/jpeg", "image/png", "image/apng", "image/gif", "image/webp", "image/bmp", "image/tiff", "image/x-icon", "image/vnd.microsoft.icon", "image/qoi", "image/x-tga", "image/x-portable-anymap"]
+        },
+        "maxSize": 67108864,
+        "priority": "fallback"
+      },
+      {
+        "id": "atomo.thumbnails.os",
+        "selector": {
+          "schemes": ["file"],
+          "kinds": ["file"],
+          "extensions": ["heic", "heif", "avif", "pdf", "psd", "cr2", "cr3", "nef", "arw", "dng", "raf", "orf", "rw2", "mov", "mp4", "m4v", "mkv", "avi", "webm", "docx", "xlsx", "pptx", "doc", "xls", "ppt", "odt", "ods", "odp", "key", "pages", "numbers", "rtf"],
+          "mimeTypes": ["image/*", "video/*", "application/pdf"]
+        },
+        "priority": "fallback"
+      }
+    ]
+  }
+}

@@ -1,0 +1,311 @@
+// Icons by name, drawn with lucide. Plugins (and manifests, and sandboxed
+// views) refer to icons by these names only; an unknown name falls back to
+// `file`. The set is curated so the bundle carries only icons we ship.
+
+import {
+  AppWindow,
+  ArrowDownWideNarrow,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpNarrowWide,
+  Bell,
+  Bold,
+  Book,
+  Bookmark,
+  Calendar,
+  Camera,
+  ChartNoAxesColumn,
+  ChartPie,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  CircleX,
+  ClipboardPaste,
+  Clock,
+  Cloud,
+  Columns2,
+  Columns3,
+  Command,
+  Copy,
+  Database,
+  Download,
+  Ellipsis,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileDiff,
+  FileImage,
+  FilePlus,
+  FileSpreadsheet,
+  FileSymlink,
+  FileText,
+  FileType,
+  FileVideo,
+  Film,
+  Folder,
+  FolderInput,
+  FolderOpen,
+  FolderPlus,
+  GitBranch,
+  GitCommitHorizontal,
+  GitCompare,
+  GitMerge,
+  Globe,
+  GripVertical,
+  HardDrive,
+  Hash,
+  Heading,
+  Heart,
+  History,
+  House,
+  Image,
+  Info,
+  Italic,
+  Keyboard,
+  Laptop,
+  LayoutGrid,
+  Link,
+  List,
+  ListFilter,
+  Lock,
+  LockOpen,
+  LogIn,
+  LogOut,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Monitor,
+  Moon,
+  Music,
+  Package,
+  Palette,
+  PanelBottom,
+  PanelLeft,
+  PanelRight,
+  Pause,
+  Pencil,
+  Play,
+  Plus,
+  Presentation,
+  Puzzle,
+  Quote,
+  Redo2,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Scissors,
+  Search,
+  Server,
+  Settings,
+  Share2,
+  Shield,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Sun,
+  Tag,
+  Terminal,
+  Trash2,
+  TriangleAlert,
+  Undo2,
+  Upload,
+  Usb,
+  User,
+  Users,
+  X,
+  Zap,
+  ZoomIn,
+  ZoomOut,
+  type LucideIcon,
+} from "lucide-react";
+import type { CSSProperties } from "react";
+import { cn } from "../lib/utils";
+
+const ICONS = {
+  // Files and folders
+  folder: Folder,
+  "folder-open": FolderOpen,
+  "folder-plus": FolderPlus,
+  "folder-input": FolderInput,
+  file: File,
+  "file-plus": FilePlus,
+  image: FileImage,
+  video: FileVideo,
+  audio: FileAudio,
+  archive: FileArchive,
+  code: FileCode,
+  document: FileText,
+  text: FileText,
+  spreadsheet: FileSpreadsheet,
+  presentation: Presentation,
+  font: FileType,
+  application: AppWindow,
+  symlink: FileSymlink,
+  photo: Image,
+  film: Film,
+  music: Music,
+  book: Book,
+  // Places
+  home: House,
+  drive: HardDrive,
+  usb: Usb,
+  desktop: Monitor,
+  laptop: Laptop,
+  cloud: Cloud,
+  server: Server,
+  database: Database,
+  globe: Globe,
+  download: Download,
+  upload: Upload,
+  // Navigation
+  "chevron-right": ChevronRight,
+  "chevron-down": ChevronDown,
+  "chevron-left": ChevronLeft,
+  "chevron-up": ChevronUp,
+  back: ArrowLeft,
+  forward: ArrowRight,
+  up: ArrowUp,
+  // Actions
+  search: Search,
+  filter: ListFilter,
+  plus: Plus,
+  minus: Minus,
+  close: X,
+  check: Check,
+  copy: Copy,
+  cut: Scissors,
+  paste: ClipboardPaste,
+  pencil: Pencil,
+  edit: Pencil,
+  trash: Trash2,
+  refresh: RefreshCw,
+  reset: RotateCcw,
+  undo: Undo2,
+  redo: Redo2,
+  save: Save,
+  share: Share2,
+  external: ExternalLink,
+  link: Link,
+  bold: Bold,
+  italic: Italic,
+  heading: Heading,
+  quote: Quote,
+  play: Play,
+  pause: Pause,
+  "zoom-in": ZoomIn,
+  "zoom-out": ZoomOut,
+  maximize: Maximize2,
+  minimize: Minimize2,
+  "sort-asc": ArrowUpNarrowWide,
+  "sort-desc": ArrowDownWideNarrow,
+  more: Ellipsis,
+  grip: GripVertical,
+  // Views and window parts
+  list: List,
+  grid: LayoutGrid,
+  columns: Columns3,
+  split: Columns2,
+  sidebar: PanelLeft,
+  inspector: PanelRight,
+  panel: PanelBottom,
+  eye: Eye,
+  "eye-off": EyeOff,
+  // Status
+  info: Info,
+  warning: TriangleAlert,
+  error: CircleX,
+  success: CircleCheck,
+  alert: CircleAlert,
+  help: CircleHelp,
+  clock: Clock,
+  history: History,
+  bell: Bell,
+  // App
+  settings: Settings,
+  sliders: SlidersHorizontal,
+  plugin: Puzzle,
+  package: Package,
+  palette: Palette,
+  keyboard: Keyboard,
+  command: Command,
+  terminal: Terminal,
+  "git-branch": GitBranch,
+  "git-commit": GitCommitHorizontal,
+  "git-merge": GitMerge,
+  "git-compare": GitCompare,
+  diff: FileDiff,
+  "sign-in": LogIn,
+  "sign-out": LogOut,
+  lock: Lock,
+  unlock: LockOpen,
+  shield: Shield,
+  tag: Tag,
+  hash: Hash,
+  star: Star,
+  "star-filled": Star,
+  heart: Heart,
+  bookmark: Bookmark,
+  calendar: Calendar,
+  camera: Camera,
+  user: User,
+  users: Users,
+  sun: Sun,
+  moon: Moon,
+  zap: Zap,
+  sparkles: Sparkles,
+  "chart-pie": ChartPie,
+  "chart-bar": ChartNoAxesColumn,
+} satisfies Record<string, LucideIcon>;
+
+export type IconName = keyof typeof ICONS;
+
+/** An icon name as it arrives from data (manifests, settings); unknown names draw `file`. */
+export type IconRef = IconName | (string & {});
+
+export const iconNames = Object.keys(ICONS) as IconName[];
+
+const FILLED = new Set<string>(["star-filled"]);
+
+export function isIconName(name: string): name is IconName {
+  return Object.prototype.hasOwnProperty.call(ICONS, name);
+}
+
+export interface IconProps {
+  /** An Atomo icon name; unknown names draw `file`. */
+  name: IconRef;
+  size?: number;
+  /** Any CSS color, e.g. `var(--color-image)`. Defaults to `currentColor`. */
+  color?: string;
+  /** Accessible name; without it the icon is decorative. */
+  title?: string;
+  strokeWidth?: number;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export function Icon({ name, size = 16, color, title, strokeWidth = 1.75, className, style }: IconProps) {
+  const Glyph = isIconName(name) ? ICONS[name] : ICONS.file;
+  return (
+    <Glyph
+      size={size}
+      strokeWidth={strokeWidth}
+      className={cn("shrink-0", className)}
+      style={color ? { ...style, color } : style}
+      fill={FILLED.has(name) ? "currentColor" : "none"}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+      role={title ? "img" : undefined}
+      focusable="false"
+    />
+  );
+}

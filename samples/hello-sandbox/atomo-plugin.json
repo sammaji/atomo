@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 1,
+  "id": "dev.hello-sandbox",
+  "version": "0.1.0",
+  "displayName": "Hello Sandbox",
+  "description": "A sample third-party frontend plugin: its code runs in an isolated sandbox (an opaque-origin frame hosting a worker) and renders host components through Remote DOM. A command, an inspector section showing the selection count, a plugin tab with persisted state, a tab opened on the folder you are in (a location resource), and a setting.",
+  "publisher": "dev",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "dev.hello-sandbox.greet",
+        "title": "Greet the Selection",
+        "category": "Hello Sandbox",
+        "handler": "frontend"
+      },
+      {
+        "id": "dev.hello-sandbox.openTab",
+        "title": "Open Hello Tab",
+        "category": "Hello Sandbox",
+        "handler": "frontend"
+      },
+      {
+        "id": "dev.hello-sandbox.openFolder",
+        "title": "Show This Folder in Hello Tab",
+        "category": "Hello Sandbox",
+        "handler": "frontend",
+        "access": [
+          "location:read"
+        ]
+      }
+    ],
+    "settings": {
+      "dev.hello-sandbox.greeting": {
+        "type": "string",
+        "default": "Hello from a sandbox",
+        "description": "What the greeting says."
+      }
+    },
+    "atomo.workbench/views": [
+      {
+        "id": "dev.hello-sandbox.inspector",
+        "title": "Hello Sandbox",
+        "slot": "inspector",
+        "order": 90,
+        "icon": "plugin",
+        "when": "workbench.inspectorVisible"
+      }
+    ],
+    "atomo.workbench/tabs": [
+      {
+        "id": "dev.hello-sandbox.tab",
+        "title": "Hello",
+        "icon": "star"
+      },
+      {
+        "id": "dev.hello-sandbox.folder",
+        "title": "Folder",
+        "icon": "folder",
+        "command": "dev.hello-sandbox.openFolder"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "location/context": [
+        {
+          "command": "dev.hello-sandbox.openFolder",
+          "group": "z_hello"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,309 @@
+/* @atomo/ui: Tailwind CSS v4 + the shadcn/ui theme.
+ *
+ * The CSS variables below are the token layer. shadcn's semantic colors
+ * (--background, --primary, --muted, …) drive every component; Atomo adds
+ * window chrome, selection, status and file-type colors. Color themes
+ * (`atomo.theming/colorThemes`) override any of these variables at runtime,
+ * and the theming plugin puts `light` or `dark` on the root element.
+ *
+ * Every color is also published as `--color-<name>` so plugin code (and
+ * sandboxed views, which may only pass `var(--color-…)`) can use them in
+ * inline styles. */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./atomo/markdown/markdown.css";
+
+/* Class names are collected from the shell, this library and every first-party plugin frontend. */
+@source "./";
+@source "../../shell/src";
+@source "../../../plugins/*/frontend/**/*.{ts,tsx}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+
+  --background: #ffffff;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #0a6cff;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f3;
+  --secondary-foreground: #1d1d1f;
+  --muted: #f4f4f5;
+  --muted-foreground: #6e6e73;
+  --accent: #ececef;
+  --accent-foreground: #1d1d1f;
+  --destructive: #d92d20;
+  --border: #e3e3e7;
+  --input: #d2d2d7;
+  --ring: #0a6cff;
+
+  --sidebar: #f3f3f5;
+  --sidebar-foreground: #1d1d1f;
+  --sidebar-primary: #0a6cff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3e3e8;
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: #e3e3e7;
+  --sidebar-ring: #0a6cff;
+
+  /* Window chrome: toolbar, tab strip, status bar. */
+  --chrome: #f6f6f7;
+  --chrome-foreground: #3a3a3e;
+  /* Selected rows: focused list, and a list that does not have focus. */
+  --selection: #0a6cff;
+  --selection-foreground: #ffffff;
+  --selection-muted: #dcdce1;
+  --selection-muted-foreground: #1d1d1f;
+
+  --success: #1e8e3e;
+  --warning: #b25e00;
+  --info: #0a6cff;
+
+  --folder: #3d8fe8;
+  --file: #8e8e96;
+  --image: #d0569c;
+  --video: #7c5cd6;
+  --audio: #e0702a;
+  --archive: #a07a3c;
+  --code: #2f9e7a;
+  --document: #d6453d;
+  --text: #6b7280;
+  --font: #5a6acf;
+  --application: #4b5563;
+
+  --backdrop: rgb(20 20 24 / 0.28);
+  --scrollbar: rgb(0 0 0 / 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #1c1c1e;
+  --foreground: #ececef;
+  --card: #232326;
+  --card-foreground: #ececef;
+  --popover: #2a2a2d;
+  --popover-foreground: #ececef;
+  --primary: #3b8cff;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c30;
+  --secondary-foreground: #ececef;
+  --muted: #28282b;
+  --muted-foreground: #a1a1a8;
+  --accent: #333337;
+  --accent-foreground: #ececef;
+  --destructive: #ff6b5e;
+  --border: #36363b;
+  --input: #46464c;
+  --ring: #3b8cff;
+
+  --sidebar: #232326;
+  --sidebar-foreground: #ececef;
+  --sidebar-primary: #3b8cff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #34343a;
+  --sidebar-accent-foreground: #ececef;
+  --sidebar-border: #36363b;
+  --sidebar-ring: #3b8cff;
+
+  --chrome: #262629;
+  --chrome-foreground: #d4d4d8;
+  --selection: #2f7cf6;
+  --selection-foreground: #ffffff;
+  --selection-muted: #3a3a3f;
+  --selection-muted-foreground: #ececef;
+
+  --success: #4cc26d;
+  --warning: #f0a33a;
+  --info: #5d9fff;
+
+  --folder: #5aa2f2;
+  --file: #8e8e96;
+  --image: #e979b6;
+  --video: #a08af0;
+  --audio: #f2914f;
+  --archive: #c9a063;
+  --code: #4fc39c;
+  --document: #f0726a;
+  --text: #9ca3af;
+  --font: #8d99ea;
+  --application: #9aa3af;
+
+  --backdrop: rgb(0 0 0 / 0.45);
+  --scrollbar: rgb(255 255 255 / 0.24);
+}
+
+/* Published names for inline styles: `color: var(--color-folder)`. */
+:root {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chrome: var(--chrome);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-danger: var(--destructive);
+  --color-folder: var(--folder);
+  --color-file: var(--file);
+  --color-image: var(--image);
+  --color-video: var(--video);
+  --color-audio: var(--audio);
+  --color-archive: var(--archive);
+  --color-code: var(--code);
+  --color-document: var(--document);
+  --color-text: var(--text);
+  --color-font: var(--font);
+  --color-application: var(--application);
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Ubuntu, Cantarell, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Desktop density: 13px body text. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+
+  --animate-indeterminate: atomo-indeterminate 1.2s ease-in-out infinite;
+  @keyframes atomo-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chrome: var(--chrome);
+  --color-chrome-foreground: var(--chrome-foreground);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-selection-muted: var(--selection-muted);
+  --color-selection-muted-foreground: var(--selection-muted-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-folder: var(--folder);
+  --color-file: var(--file);
+  --color-image: var(--image);
+  --color-video: var(--video);
+  --color-audio: var(--audio);
+  --color-archive: var(--archive);
+  --color-code: var(--code);
+  --color-document: var(--document);
+  --color-text: var(--text);
+  --color-font: var(--font);
+  --color-application: var(--application);
+  --color-backdrop: var(--backdrop);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+    overflow: hidden;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  button {
+    cursor: default;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview-markdown",
+  "version": "0.1.0",
+  "displayName": "Markdown Preview",
+  "description": "Renders Markdown to host elements with a small parser: no HTML passthrough, no images or remote resources, links inert.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.preview/previewers": [
+      {
+        "id": "atomo.preview-markdown",
+        "title": "Markdown",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "extensions": [
+            "md",
+            "markdown",
+            "mdown",
+            "mkd",
+            "mkdn",
+            "mdx"
+          ],
+          "mimeTypes": [
+            "text/markdown",
+            "text/x-markdown"
+          ]
+        },
+        "priority": "default",
+        "surfaces": [
+          "pane",
+          "quicklook",
+          "tab"
+        ],
+        "render": "in-realm",
+        "maxSize": 4194304
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview-markdown",
+        "title": "Markdown",
+        "slot": "atomo.preview.previewers"
+      }
+    ]
+  }
+}

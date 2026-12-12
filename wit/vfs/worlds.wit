@@ -1,0 +1,18 @@
+package atomo:vfs@0.2.0;
+
+/// Worlds are permission sets: exactly the imports a plugin type may
+/// use. No WASI filesystem, preopens or sockets.
+world container-provider {
+  import atomo:host/log@0.2.0;
+  export container;
+}
+
+/// A networked provider: logging, its own settings, brokered HTTPS to its
+/// consented hosts, and OAuth tokens of its own sign-in providers.
+world vfs-provider {
+  import atomo:host/log@0.2.0;
+  import atomo:host/settings@0.2.0;
+  import atomo:host/http@0.2.0;
+  import atomo:host/auth@0.2.0;
+  export provider;
+}

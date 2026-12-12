@@ -1,0 +1,30 @@
+/* Shell plumbing that Tailwind classes cannot express: sandbox frames are
+   invisible, and a sandboxed view is confined to its own rectangle. */
+
+#atomo-sandboxes {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shell-sandbox-frame {
+  display: none;
+}
+
+.shell-remote-root {
+  position: relative;
+  isolation: isolate;
+  contain: layout paint;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* A plugin tab fills the tab area; the plugin scrolls regions with ScrollView. */
+.shell-remote-root[data-slot="tab"] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}

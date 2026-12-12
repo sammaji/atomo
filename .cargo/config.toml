@@ -1,0 +1,3 @@
+[env]
+# ts-rs writes the generated TypeScript protocol types here (`cargo test -p atomo-protocol`).
+TS_RS_EXPORT_DIR = { value = "packages/shell/src/protocol/generated", relative = true }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-listing-rows"
+description = "Enables the listing_rows command without any pre-configured scope."
+commands.allow = ["listing_rows"]
+
+[[permission]]
+identifier = "deny-listing-rows"
+description = "Denies the listing_rows command without any pre-configured scope."
+commands.deny = ["listing_rows"]

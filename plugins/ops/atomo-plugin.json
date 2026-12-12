@@ -1,0 +1,292 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.ops",
+  "version": "0.1.0",
+  "displayName": "Operations",
+  "description": "File operations (copy, move, rename, create, trash, delete) planned, checked by hooks, applied as jobs and undoable.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "dependencies": { "atomo.vfs": "^0.1.0" },
+  "extensionPoints": {
+    "hooks": {
+      "description": "Operation hooks: willApply hooks run as a chain before an operation applies and may veto or annotate it; didApply hooks run after it. They see a plan summary (kinds, counts, URIs matching their selector). Native plugins implement them with Ops::register_hook(id, hook).",
+      "resolution": "chain",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "on": { "type": "array", "items": { "enum": ["willApply", "didApply"] } },
+            "ops": {
+              "type": "array",
+              "items": { "enum": ["copy", "move", "rename", "create-dir", "create-file", "trash", "delete-permanently", "restore"] }
+            },
+            "selector": { "type": "object" },
+            "blocking": { "type": "boolean" },
+            "deadlineMs": { "type": "integer", "minimum": 1, "maximum": 10000 },
+            "onTimeout": { "enum": ["fail-open", "fail-closed"] },
+            "order": { "enum": ["pre", "normal", "post"] },
+            "before": { "type": "array", "items": { "type": "string" } },
+            "after": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "templates": {
+      "description": "File templates for New ▸: `atomo.ops.newFile {template}`.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "label", "name"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "label": { "type": "string" },
+            "name": { "type": "string", "minLength": 1, "description": "Default file name, e.g. untitled.md" },
+            "content": { "type": "string" },
+            "icon": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "id": "atomo.ops.copy", "title": "Copy", "category": "Edit", "icon": "copy", "enablement": "selection.count > 0" },
+      { "id": "atomo.ops.cut", "title": "Cut", "category": "Edit", "icon": "cut", "enablement": "selection.count > 0 && pane.location.caps.write" },
+      {
+        "id": "atomo.ops.paste",
+        "title": "Paste",
+        "category": "Edit",
+        "icon": "paste",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": {
+            "target": { "type": "string", "description": "The folder to paste into" },
+            "conflict": { "enum": ["ask", "skip", "replace", "keepBoth", "replaceIfNewer", "mergeFolders"] }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.copyTo",
+        "title": "Copy To…",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": {
+            "target": { "type": "string" },
+            "conflict": { "enum": ["ask", "skip", "replace", "keepBoth", "replaceIfNewer", "mergeFolders"] },
+            "onError": { "enum": ["ask", "skip", "abort"] },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.moveTo",
+        "title": "Move To…",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": {
+            "target": { "type": "string" },
+            "conflict": { "enum": ["ask", "skip", "replace", "keepBoth", "replaceIfNewer", "mergeFolders"] },
+            "onError": { "enum": ["ask", "skip", "abort"] },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.duplicate",
+        "title": "Duplicate",
+        "category": "File",
+        "icon": "copy",
+        "enablement": "selection.count > 0 && pane.location.caps.write",
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "dryRun": { "type": "boolean" } }
+        }
+      },
+      {
+        "id": "atomo.ops.rename",
+        "title": "Rename",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["newName"],
+          "properties": {
+            "newName": { "type": "string", "minLength": 1 },
+            "conflict": { "enum": ["ask", "skip", "replace", "keepBoth"] },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.renameMany",
+        "title": "Rename Items",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["renames"],
+          "properties": {
+            "renames": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["uri", "newName"],
+                "properties": { "uri": { "type": "string" }, "newName": { "type": "string", "minLength": 1 } }
+              }
+            },
+            "conflict": { "enum": ["ask", "skip", "replace", "keepBoth"] },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.newFolder",
+        "title": "New Folder",
+        "category": "File",
+        "icon": "folder",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "type": "string", "description": "Defaults to the first resource" },
+            "name": { "type": "string", "minLength": 1, "description": "Defaults to a free \"untitled folder\" name" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.newFile",
+        "title": "New File",
+        "category": "File",
+        "icon": "file",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "parent": { "type": "string", "description": "Defaults to the first resource" },
+            "name": { "type": "string", "minLength": 1 },
+            "template": { "type": "string", "description": "An atomo.ops/templates ID" },
+            "content": { "type": "string" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.trash",
+        "title": "Move to Trash",
+        "category": "File",
+        "icon": "trash",
+        "enablement": "selection.count > 0 && pane.location.caps.write",
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "confirmed": { "type": "boolean", "description": "The user already confirmed (ops.confirmTrash)" },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      {
+        "id": "atomo.ops.deletePermanently",
+        "title": "Delete Permanently…",
+        "category": "File",
+        "hidden": true,
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confirmed"],
+          "properties": {
+            "confirmed": { "const": true, "description": "The user was warned this cannot be undone" },
+            "dryRun": { "type": "boolean" }
+          }
+        }
+      },
+      { "id": "atomo.ops.undo", "title": "Undo", "category": "Edit", "icon": "back", "enablement": "plugin.atomo.ops.canUndo" },
+      { "id": "atomo.ops.redo", "title": "Redo", "category": "Edit", "icon": "forward", "enablement": "plugin.atomo.ops.canRedo" }
+    ],
+    "settings": {
+      "ops.confirmTrash": {
+        "type": "boolean",
+        "default": false,
+        "description": "Ask before moving items to the Trash."
+      },
+      "ops.circuitBreaker.maxItems": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 100,
+        "description": "Operations not started by a user gesture (by plugins) that would trash, delete or overwrite more items than this pause until you confirm them."
+      },
+      "ops.circuitBreaker.maxBytes": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 1073741824,
+        "description": "Same, in bytes (default 1 GiB)."
+      },
+      "ops.protectedFolders": {
+        "type": "array",
+        "items": { "type": "string" },
+        "default": [],
+        "description": "Paths, globs or URIs (\"~/Documents/Taxes\", \"/Volumes/Archive/**\") that can never be trashed, deleted, moved, renamed or overwritten, nor any folder containing them."
+      },
+      "ops.parallelJobs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 2,
+        "description": "Jobs running at once on the local disk (other providers and devices: one at a time). Read when the first job starts."
+      },
+      "ops.undoLimit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000,
+        "default": 100,
+        "description": "Operations kept on the undo stack."
+      },
+      "ops.backupStoreMaxBytes": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 1073741824,
+        "description": "Size of the store that keeps files overwritten by Replace on locations without a Trash, so the replace can be undone. Oldest snapshots are evicted first."
+      }
+    },
+    "atomo.ops/hooks": [
+      {
+        "id": "atomo.ops.protectedFolders",
+        "on": ["willApply"],
+        "blocking": true,
+        "deadlineMs": 1000,
+        "onTimeout": "fail-closed",
+        "order": "pre"
+      }
+    ],
+    "atomo.ops/templates": [
+      { "id": "atomo.ops.text", "label": "Text File", "name": "untitled.txt", "icon": "file-text" },
+      { "id": "atomo.ops.markdown", "label": "Markdown File", "name": "untitled.md", "content": "# Untitled\n", "icon": "file-text" }
+    ]
+  }
+}

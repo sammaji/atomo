@@ -1,0 +1,31 @@
+/// File-system providers and containers. Version 0.x is "proposed".
+package atomo:vfs@0.2.0;
+
+/// A container format browsable as a folder: `zip:<outer>!/<inner>`.
+///
+/// The host resolves the outer URI and hands `open` a random-access blob of
+/// the container file; the provider never gets a path. Inner paths are
+/// `/`-separated, absolute within the container (`/` is the root), and
+/// already validated by the VFS; names the provider returns are validated
+/// again (Zip Slip, reserved names: such entries are dropped).
+interface container {
+  use atomo:core/types@0.1.0.{entry, fs-error};
+  use atomo:host/blobs@0.2.0.{blob};
+
+  /// A listing in progress.
+  resource entries {
+    /// Up to `max` more entries; an empty list means the listing is done.
+    next: func(max: u32) -> result<list<entry>, fs-error>;
+  }
+
+  resource archive {
+    %list: func(inner-dir: string) -> result<entries, fs-error>;
+    stat: func(inner-path: string) -> result<entry, fs-error>;
+    /// Up to `len` bytes of the inner file at `offset`; fewer at the end,
+    /// empty at or past it.
+    read: func(inner-path: string, offset: u64, len: u32) -> result<list<u8>, fs-error>;
+  }
+
+  /// Open a container. The archive owns the blob of the outer file.
+  open: func(outer: blob) -> result<archive, fs-error>;
+}

@@ -1,0 +1,187 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview-text",
+  "version": "0.1.0",
+  "displayName": "Text Preview",
+  "description": "Text and code as plain text nodes with line numbers, paged in with Range requests; binary content as a hex dump.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.preview/previewers": [
+      {
+        "id": "atomo.preview-text",
+        "title": "Text",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "extensions": [
+            "txt",
+            "text",
+            "log",
+            "csv",
+            "tsv",
+            "json",
+            "jsonc",
+            "json5",
+            "yaml",
+            "yml",
+            "toml",
+            "ini",
+            "cfg",
+            "conf",
+            "env",
+            "xml",
+            "plist",
+            "js",
+            "mjs",
+            "cjs",
+            "ts",
+            "tsx",
+            "jsx",
+            "rs",
+            "py",
+            "rb",
+            "go",
+            "java",
+            "kt",
+            "kts",
+            "c",
+            "h",
+            "cc",
+            "cpp",
+            "cxx",
+            "hpp",
+            "cs",
+            "swift",
+            "m",
+            "mm",
+            "sh",
+            "bash",
+            "zsh",
+            "fish",
+            "ps1",
+            "bat",
+            "cmd",
+            "php",
+            "lua",
+            "sql",
+            "html",
+            "htm",
+            "css",
+            "scss",
+            "sass",
+            "less",
+            "vue",
+            "svelte",
+            "gradle",
+            "dart",
+            "ex",
+            "exs",
+            "erl",
+            "hs",
+            "ml",
+            "scala",
+            "clj",
+            "r",
+            "jl",
+            "zig",
+            "nim",
+            "pl",
+            "diff",
+            "patch",
+            "gitignore",
+            "gitattributes",
+            "editorconfig",
+            "lock",
+            "properties",
+            "rst",
+            "tex",
+            "org",
+            "srt",
+            "vtt",
+            "graphql",
+            "proto",
+            "tf",
+            "nix",
+            "dockerfile",
+            "makefile",
+            "cmake"
+          ],
+          "filenames": [
+            "Makefile",
+            "Dockerfile",
+            "LICENSE",
+            "README",
+            "CHANGELOG",
+            "Gemfile",
+            "Rakefile",
+            "Procfile",
+            "Justfile",
+            "CODEOWNERS",
+            ".gitignore",
+            ".npmrc",
+            ".bashrc",
+            ".zshrc",
+            ".profile"
+          ],
+          "mimeTypes": [
+            "text/*",
+            "application/json",
+            "application/xml",
+            "application/javascript",
+            "application/x-sh",
+            "application/toml",
+            "application/yaml",
+            "application/x-yaml",
+            "application/sql",
+            "application/x-httpd-php"
+          ]
+        },
+        "priority": "default",
+        "surfaces": [
+          "pane",
+          "quicklook",
+          "tab"
+        ],
+        "render": "in-realm",
+        "streaming": true
+      },
+      {
+        "id": "atomo.preview-text.hex",
+        "title": "Hex",
+        "selector": {
+          "kinds": [
+            "file"
+          ]
+        },
+        "priority": "option",
+        "surfaces": [
+          "quicklook",
+          "tab"
+        ],
+        "render": "in-realm",
+        "streaming": true
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview-text",
+        "title": "Text",
+        "slot": "atomo.preview.previewers"
+      },
+      {
+        "id": "atomo.preview-text.hex",
+        "title": "Hex",
+        "slot": "atomo.preview.previewers"
+      }
+    ]
+  }
+}

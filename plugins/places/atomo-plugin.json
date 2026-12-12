@@ -1,0 +1,100 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.places",
+  "version": "0.1.0",
+  "displayName": "Places",
+  "description": "Sidebar places: pinnable favorites, locations and volumes, and the Extensions group (rows plugins contribute, and plugins waiting for approval).",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.places.addToFavorites",
+        "title": "Add to Favorites",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "star",
+        "args": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "title": "Location"
+            }
+          }
+        }
+      },
+      {
+        "id": "atomo.places.removeFromFavorites",
+        "title": "Remove from Favorites",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "star",
+        "args": {
+          "type": "object",
+          "required": [
+            "uri"
+          ],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "title": "Location"
+            }
+          }
+        }
+      },
+      {
+        "id": "atomo.places.resetFavorites",
+        "title": "Reset Favorites",
+        "category": "Go",
+        "handler": "frontend"
+      }
+    ],
+    "atomo.workbench/sidebarSections": [
+      {
+        "id": "atomo.places.favorites",
+        "title": "Favorites",
+        "component": true,
+        "order": 10
+      },
+      {
+        "id": "atomo.places.locations",
+        "title": "Locations",
+        "component": true,
+        "order": 20
+      },
+      {
+        "id": "atomo.places.extensions",
+        "title": "Extensions",
+        "component": true,
+        "order": 30
+      }
+    ],
+    "atomo.workbench/menus": {
+      "resource/context": [
+        {
+          "command": "atomo.places.addToFavorites",
+          "group": "7_favorites",
+          "order": 1,
+          "when": "selection.count == 1 && selection.allFolders"
+        }
+      ],
+      "location/context": [
+        {
+          "command": "atomo.places.addToFavorites",
+          "group": "7_favorites",
+          "order": 1
+        }
+      ]
+    }
+  }
+}

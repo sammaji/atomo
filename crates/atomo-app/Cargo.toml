@@ -1,0 +1,44 @@
+[package]
+name = "atomo-app"
+description = "The desktop app: Tauri windows, the four kernel commands, channels and byte protocols."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "atomo"
+path = "src/main.rs"
+
+[build-dependencies]
+serde_json.workspace = true
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+atomo-auth.workspace = true
+atomo-exec.workspace = true
+atomo-fs-local.workspace = true
+atomo-kernel.workspace = true
+atomo-listing.workspace = true
+atomo-ops.workspace = true
+atomo-os.workspace = true
+atomo-preview.workspace = true
+atomo-thumbnails.workspace = true
+atomo-types.workspace = true
+atomo-protocol.workspace = true
+atomo-runtime-wasm.workspace = true
+atomo-vfs.workspace = true
+getrandom = "0.3"
+notify.workspace = true
+percent-encoding.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.12", features = [] }
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[features]
+# Tauri's dev server switch (`tauri dev` passes this).
+custom-protocol = ["tauri/custom-protocol"]

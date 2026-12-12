@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.thumbnails-image",
+  "version": "0.1.0",
+  "displayName": "Image Thumbnails",
+  "description": "Thumbnails for JPEG, PNG, GIF, WebP, BMP, TIFF, ICO, QOI, TGA and PNM with pure-Rust codecs, sandboxed in a WASM component.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/thumbnails_image.wasm",
+    "implements": ["atomo:thumbnails/generator@0.1.0"],
+    "concurrency": "parallel",
+    "limits": { "memoryMiB": 512, "callTimeoutMs": 4000 }
+  },
+  "dependencies": { "atomo.thumbnails": "^0.1.0" },
+  "contributes": {
+    "atomo.thumbnails/generators": [
+      {
+        "id": "atomo.thumbnails-image.raster",
+        "selector": {
+          "kinds": ["file"],
+          "extensions": ["jpg", "jpeg", "jpe", "jfif", "png", "apng", "gif", "webp", "bmp", "dib", "tif", "tiff", "ico", "cur", "qoi", "tga", "pnm", "pbm", "pgm", "ppm", "pam"],
+          "mimeTypes": ["image/jpeg", "image/png", "image/apng", "image/gif", "image/webp", "image/bmp", "image/tiff", "image/x-icon", "image/vnd.microsoft.icon", "image/qoi", "image/x-tga", "image/x-portable-anymap"]
+        },
+        "priority": "default",
+        "maxSize": 67108864
+      }
+    ]
+  }
+}

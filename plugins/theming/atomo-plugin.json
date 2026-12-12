@@ -1,0 +1,164 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.theming",
+  "version": "0.1.0",
+  "displayName": "Theming",
+  "description": "Owns color themes, file icon themes and product icon themes, and applies the active one before first paint.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "services": {
+    "provides": [
+      {
+        "id": "atomo.theming/icons@1"
+      }
+    ]
+  },
+  "extensionPoints": {
+    "colorThemes": {
+      "description": "Color themes as design-token maps; exactly one is active (setting theming.colorTheme).",
+      "resolution": "exclusive",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "light",
+                "dark",
+                "highContrast",
+                "auto"
+              ]
+            },
+            "tokens": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^--[a-z0-9-]+$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "light": {
+              "type": "string"
+            },
+            "dark": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "iconThemes": {
+      "description": "File icon themes: name, extension and folder-name lookups compiled into a table (setting theming.iconTheme).",
+      "resolution": "exclusive",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "label"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "folder": {
+              "type": "string"
+            },
+            "symlink": {
+              "type": "string"
+            },
+            "extensions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "filenames": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "folderNames": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.theming.selectColorTheme",
+        "title": "Color Theme\u2026",
+        "category": "Preferences",
+        "icon": "eye",
+        "handler": "frontend"
+      },
+      {
+        "id": "atomo.theming.selectIconTheme",
+        "title": "File Icon Theme\u2026",
+        "category": "Preferences",
+        "icon": "file",
+        "handler": "frontend"
+      }
+    ],
+    "settings": {
+      "theming.colorTheme": {
+        "type": "string",
+        "default": "atomo.theme-default.auto",
+        "title": "Color theme",
+        "description": "A contribution to atomo.theming/colorThemes."
+      },
+      "theming.iconTheme": {
+        "type": "string",
+        "default": "atomo.theme-default.icons",
+        "title": "File icon theme",
+        "description": "A contribution to atomo.theming/iconThemes."
+      }
+    }
+  }
+}

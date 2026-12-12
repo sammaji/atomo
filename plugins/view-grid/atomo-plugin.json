@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.view-grid",
+  "version": "0.1.0",
+  "displayName": "Icon View",
+  "description": "An icon grid with thumbnails: virtualized rows of tiles with the same selection model as the list.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.workbench/locationViews": [
+      {
+        "id": "atomo.view-grid",
+        "title": "Icons",
+        "icon": "grid",
+        "mode": "grid",
+        "order": 2
+      }
+    ],
+    "settings": {
+      "view-grid.tileSize": {
+        "type": "integer",
+        "default": 96,
+        "minimum": 64,
+        "maximum": 192,
+        "title": "Icon size",
+        "description": "Tile width in pixels."
+      }
+    }
+  }
+}

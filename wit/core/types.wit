@@ -1,0 +1,51 @@
+/// Shared types of the public plugin API. Version 0.x is "proposed": shapes
+/// may change between minors until 1.0.
+package atomo:core@0.1.0;
+
+interface types {
+  /// A canonical RFC 3986 URI. Plugins never see host paths.
+  type uri = string;
+
+  /// Seconds and nanoseconds since the Unix epoch (UTC).
+  record timestamp {
+    seconds: s64,
+    nanos: u32,
+  }
+
+  enum entry-kind { file, directory, symlink, special }
+
+  flags entry-flags { hidden, readonly, executable, placeholder }
+
+  /// One resource's metadata, as listed or stat'ed. `name` is untrusted
+  /// when it comes from a plugin: the VFS validates it (Zip Slip).
+  record entry {
+    name: string,
+    kind: entry-kind,
+    %flags: entry-flags,
+    size: option<u64>,
+    modified: option<timestamp>,
+    created: option<timestamp>,
+    /// Change identity (ETag, inode+mtime, CRC…): drives every cache.
+    version: option<string>,
+    mime: option<string>,
+    symlink-target: option<string>,
+    /// Provider-specific key/value pairs.
+    extra: list<tuple<string, string>>,
+  }
+
+  /// The closed VFS error model; hosts and plugins react to the case,
+  /// never to the message.
+  variant fs-error {
+    not-found,
+    already-exists,
+    permission-denied,
+    not-a-directory,
+    is-a-directory,
+    not-empty,
+    unsupported,
+    cancelled,
+    busy,
+    unavailable(string),
+    io(string),
+  }
+}

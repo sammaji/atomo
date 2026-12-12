@@ -1,0 +1,181 @@
+{
+  "manifestVersion": 1,
+  "id": "example.disk-analyzer",
+  "version": "0.1.0",
+  "displayName": "Disk Usage (example)",
+  "description": "See what takes up the space in a folder: a ring chart or treemap you can zoom into, the largest folders and files, space by file type, and caches and build output you could delete. A sandboxed example plugin that only reads the folders you analyze.",
+  "publisher": "dev",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.disk-analyzer.analyze",
+        "title": "Analyze Disk Usage",
+        "category": "Disk Usage",
+        "icon": "chart-pie",
+        "handler": "frontend",
+        "access": [
+          "location:read"
+        ]
+      },
+      {
+        "id": "example.disk-analyzer.analyzeSelection",
+        "title": "Analyze Disk Usage of Selected Folder",
+        "category": "Disk Usage",
+        "icon": "chart-pie",
+        "handler": "frontend",
+        "enablement": "selection.count == 1 && selection.allFolders",
+        "access": [
+          "selection:read"
+        ]
+      },
+      {
+        "id": "example.disk-analyzer.analyzeAndCleanUp",
+        "title": "Analyze Disk Usage and Clean Up",
+        "category": "Disk Usage",
+        "icon": "trash",
+        "handler": "frontend",
+        "access": [
+          "location:write"
+        ]
+      }
+    ],
+    "settings": {
+      "example.disk-analyzer.maxDepth": {
+        "type": "integer",
+        "default": 6,
+        "minimum": 1,
+        "maximum": 32,
+        "title": "Maximum depth",
+        "description": "Folder levels the scan breaks down. Deeper folders still count toward their parents' sizes."
+      },
+      "example.disk-analyzer.chart": {
+        "type": "string",
+        "enum": [
+          "sunburst",
+          "treemap"
+        ],
+        "enumDescriptions": [
+          "Ring chart",
+          "Treemap"
+        ],
+        "default": "sunburst",
+        "title": "Chart",
+        "description": "The chart a new tab starts with. Each tab remembers the chart you pick."
+      },
+      "example.disk-analyzer.minFraction": {
+        "type": "number",
+        "default": 0.002,
+        "minimum": 0,
+        "maximum": 0.5,
+        "title": "Minimum fraction",
+        "description": "Items smaller than this fraction of their folder (0.002 = 0.2 %) are grouped as “(other)”. Lower it to list more items; scans of large folders get heavier."
+      },
+      "example.disk-analyzer.cacheFolders": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "node_modules",
+          ".cache",
+          "target",
+          "build",
+          "dist",
+          "DerivedData",
+          "__pycache__",
+          ".gradle",
+          ".next",
+          ".nuxt",
+          ".parcel-cache",
+          ".pytest_cache",
+          ".mypy_cache",
+          ".tox",
+          ".venv",
+          "Pods",
+          "Caches"
+        ],
+        "title": "Cache folders",
+        "description": "Folder names counted as caches and build output (case-insensitive; * matches anything)."
+      }
+    },
+    "atomo.workbench/tabs": [
+      {
+        "id": "example.disk-analyzer.usage",
+        "title": "Disk Usage",
+        "icon": "chart-pie",
+        "command": "example.disk-analyzer.analyze"
+      },
+      {
+        "id": "example.disk-analyzer.cleanup",
+        "title": "Disk Usage",
+        "icon": "chart-pie",
+        "command": "example.disk-analyzer.analyzeAndCleanUp"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "location/context": [
+        {
+          "command": "example.disk-analyzer.analyze",
+          "group": "z_disk-usage",
+          "order": 1
+        },
+        {
+          "command": "example.disk-analyzer.analyzeAndCleanUp",
+          "group": "z_disk-usage",
+          "order": 2
+        }
+      ],
+      "resource/context": [
+        {
+          "command": "example.disk-analyzer.analyzeSelection",
+          "group": "z_disk-usage",
+          "when": "selection.count == 1 && selection.allFolders"
+        }
+      ]
+    },
+    "atomo.workbench/toolbarItems": [
+      {
+        "id": "example.disk-analyzer.toolbar",
+        "command": "example.disk-analyzer.analyze",
+        "icon": "chart-pie",
+        "title": "Analyze Disk Usage",
+        "group": "view",
+        "order": 50,
+        "when": "tab.kind == 'location'"
+      }
+    ],
+    "atomo.workbench/sidebarItems": [
+      {
+        "id": "example.disk-analyzer.sidebar",
+        "title": "Disk Analyzer",
+        "icon": "chart-pie",
+        "children": [
+          {
+            "id": "example.disk-analyzer.sidebar.here",
+            "title": "This Folder",
+            "icon": "folder",
+            "command": "example.disk-analyzer.analyze",
+            "resource": "location",
+            "tooltip": "Analyze the disk usage of the folder you are in"
+          },
+          {
+            "id": "example.disk-analyzer.sidebar.home",
+            "title": "Home Folder",
+            "icon": "home",
+            "command": "example.disk-analyzer.analyze",
+            "resource": "home",
+            "tooltip": "Analyze the disk usage of your home folder"
+          }
+        ]
+      }
+    ]
+  }
+}

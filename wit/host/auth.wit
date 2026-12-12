@@ -1,0 +1,20 @@
+package atomo:host@0.2.0;
+
+/// OAuth access tokens for the providers the plugin declares in
+/// `atomo.auth/providers`. Signing in is the user's act (the plugin's
+/// frontend calls `auth.authorize` from a command the user ran); a backend
+/// only asks for a current token, which the host refreshes when needed.
+interface auth {
+  variant auth-error {
+    /// Nobody signed in to this provider, or the sign-in was revoked: ask
+    /// the user to sign in again.
+    not-signed-in,
+    /// The plugin declares no provider with this ID.
+    unknown-provider,
+    /// Refreshing failed (network, provider error, missing client ID…).
+    failed(string),
+  }
+
+  /// A fresh access token (for an `authorization: Bearer …` header).
+  token: func(provider: string) -> result<string, auth-error>;
+}

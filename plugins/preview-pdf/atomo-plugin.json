@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview-pdf",
+  "version": "0.1.0",
+  "displayName": "PDF Preview",
+  "description": "Shows PDFs in a sandboxed iframe with the webview's built-in PDF viewer where it has one.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.preview/previewers": [
+      {
+        "id": "atomo.preview-pdf",
+        "title": "PDF",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "extensions": [
+            "pdf"
+          ],
+          "mimeTypes": [
+            "application/pdf"
+          ]
+        },
+        "priority": "default",
+        "surfaces": [
+          "pane",
+          "quicklook",
+          "tab"
+        ],
+        "render": "webview",
+        "maxSize": 33554432
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview-pdf",
+        "title": "PDF",
+        "slot": "atomo.preview.previewers"
+      }
+    ]
+  }
+}

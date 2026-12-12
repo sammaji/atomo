@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "acme.mem",
+  "version": "0.1.0",
+  "displayName": "WASM Memory Files",
+  "description": "An in-memory file system served by a vfs-provider component (runtime tests).",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/mem_provider.wasm",
+    "implements": ["atomo:vfs/provider@0.2.0"],
+    "limits": { "memoryMiB": 128, "callTimeoutMs": 5000 }
+  },
+  "dependencies": { "atomo.vfs": "^0.1.0" },
+  "contributes": {
+    "atomo.vfs/providers": [
+      { "scheme": "wmem", "label": "WASM Memory", "capabilities": ["write", "rename", "random-access"] }
+    ]
+  }
+}

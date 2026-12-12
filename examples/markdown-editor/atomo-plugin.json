@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 1,
+  "id": "example.markdown-editor",
+  "version": "0.1.0",
+  "displayName": "Markdown Editor",
+  "description": "An example sandboxed plugin: edit a Markdown file in a tab of its own, with a live preview, formatting buttons, conflict-safe saving and autosave. It reads and writes only the files you open with it.",
+  "publisher": "example",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.markdown-editor.open",
+        "title": "Open in Markdown Editor",
+        "category": "Markdown",
+        "icon": "pencil",
+        "handler": "frontend",
+        "access": ["selection:read", "selection:write"]
+      }
+    ],
+    "settings": {
+      "example.markdown-editor.defaultView": {
+        "type": "string",
+        "enum": ["split", "edit", "preview"],
+        "enumDescriptions": ["Source and preview side by side", "Source only", "Preview only (reading)"],
+        "default": "split",
+        "title": "Default view",
+        "description": "How a newly opened file is shown. Each tab remembers the view you pick."
+      },
+      "example.markdown-editor.wrap": {
+        "type": "boolean",
+        "default": true,
+        "title": "Wrap long lines",
+        "description": "Soft-wrap lines in the source editor."
+      },
+      "example.markdown-editor.lineNumbers": {
+        "type": "boolean",
+        "default": true,
+        "title": "Line numbers"
+      },
+      "example.markdown-editor.autosave": {
+        "type": "boolean",
+        "default": false,
+        "title": "Autosave",
+        "description": "Save automatically after you stop typing. Never overwrites a file that changed on disk: that still asks."
+      },
+      "example.markdown-editor.autosaveDelay": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 2,
+        "title": "Autosave delay (seconds)",
+        "description": "How long to wait after the last change before autosaving."
+      }
+    },
+    "atomo.workbench/tabs": [
+      {
+        "id": "example.markdown-editor.editor",
+        "title": "Markdown",
+        "icon": "document",
+        "command": "example.markdown-editor.open"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "resource/context": [
+        {
+          "command": "example.markdown-editor.open",
+          "group": "navigation",
+          "order": 50,
+          "when": "selection.count == 1 && selection.allFiles && ('md' in selection.extensions || 'markdown' in selection.extensions || 'mdown' in selection.extensions || 'mkd' in selection.extensions || 'mdx' in selection.extensions)"
+        }
+      ]
+    }
+  }
+}

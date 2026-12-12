@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.auth",
+  "version": "0.1.0",
+  "displayName": "Sign-in",
+  "description": "OAuth sign-in for plugins (authorization code with PKCE through the system browser), their tokens, and HTTPS to the hosts each plugin was allowed.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "extensionPoints": {
+    "providers": {
+      "description": "OAuth 2.0 providers the contributing plugin signs in to (`auth.authorize`). Each plugin sees only its own. Both URLs must be https, on hosts in the plugin's `net` permission; client credentials come from the plugin's own settings.",
+      "resolution": "all",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "title", "authorizeUrl", "tokenUrl", "clientIdSetting"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "title": { "type": "string", "minLength": 1 },
+            "authorizeUrl": { "type": "string", "minLength": 1 },
+            "tokenUrl": { "type": "string", "minLength": 1 },
+            "revokeUrl": { "type": "string", "minLength": 1 },
+            "scopes": { "type": "array", "items": { "type": "string" } },
+            "clientIdSetting": { "type": "string", "minLength": 1, "description": "A setting of the plugin holding the OAuth client ID" },
+            "clientSecretSetting": { "type": "string", "minLength": 1, "description": "A setting of the plugin holding the client secret, for providers that require one" },
+            "extraAuthParams": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Extra authorization request parameters (access_type=offline…)" }
+          }
+        }
+      }
+    }
+  }
+}

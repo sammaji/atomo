@@ -1,0 +1,138 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.palette",
+  "version": "0.1.0",
+  "displayName": "Command Palette",
+  "description": "The command palette: federated, prefix-routed providers for commands (>), folders (/), and tabs and recent locations (@).",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "services": {
+    "provides": [
+      {
+        "id": "atomo.palette/registry@1"
+      }
+    ]
+  },
+  "extensionPoints": {
+    "providers": {
+      "description": "Palette providers, routed by the prefix typed first; results stream and merge with provenance.",
+      "resolution": "federated",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "prefix",
+            "title"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.palette.show",
+        "title": "Show Palette",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "command",
+        "args": {
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "type": "string",
+              "title": "Prefix",
+              "description": "Provider prefix to open with (>, /, @)"
+            }
+          }
+        }
+      },
+      {
+        "id": "atomo.palette.showCommands",
+        "title": "Show All Commands",
+        "category": "View",
+        "handler": "frontend",
+        "icon": "command"
+      },
+      {
+        "id": "atomo.palette.goToFolder",
+        "title": "Go to Folder\u2026",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "folder"
+      },
+      {
+        "id": "atomo.palette.showTabs",
+        "title": "Go to Tab or Recent Location\u2026",
+        "category": "Go",
+        "handler": "frontend",
+        "icon": "clock"
+      },
+      {
+        "id": "atomo.palette.clearRecents",
+        "title": "Clear Recent Locations",
+        "category": "Go",
+        "handler": "frontend"
+      }
+    ],
+    "settings": {
+      "palette.recentLimit": {
+        "type": "integer",
+        "default": 30,
+        "minimum": 0,
+        "maximum": 200,
+        "title": "Recent locations to remember"
+      }
+    },
+    "atomo.palette/providers": [
+      {
+        "id": "atomo.palette.commands",
+        "prefix": ">",
+        "title": "Commands",
+        "placeholder": "Run a command"
+      },
+      {
+        "id": "atomo.palette.folders",
+        "prefix": "/",
+        "title": "Go to Folder",
+        "placeholder": "Type a path: /Users/me, ~/Documents"
+      },
+      {
+        "id": "atomo.palette.tabs",
+        "prefix": "@",
+        "title": "Tabs and Recent Locations",
+        "placeholder": "Find an open tab, a recent location, or Settings"
+      }
+    ]
+  }
+}

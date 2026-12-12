@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.fs-memory",
+  "version": "0.1.0",
+  "displayName": "In-Memory Files",
+  "description": "mem:// provider: an in-memory file system for tests and the provider conformance kit.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "dependencies": { "atomo.vfs": "^0.1.0" },
+  "contributes": {
+    "atomo.vfs/providers": [{
+      "scheme": "mem",
+      "label": "Memory",
+      "capabilities": ["write", "rename", "server-side-copy", "watch", "random-access", "trash", "symlinks", "disk-usage"],
+      "watch": "native"
+    }]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview",
+  "version": "0.1.0",
+  "displayName": "Preview",
+  "description": "Previewers and scoped capability URLs for file content.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "backend": {
+    "runtime": "native"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "dependencies": {
+    "atomo.vfs": "^0.1.0",
+    "atomo.types": "^0.1.0"
+  },
+  "extensionPoints": {
+    "previewers": {
+      "description": "Previewers for the preview pane, Quick Look and viewer tabs. Ranked per resource by selector specificity, then priority, then tier; the user's `preview.associations` win. Content arrives as a capability URL from `preview.open`.",
+      "resolution": "ranked",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "selector",
+            "render"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "selector": {
+              "type": "object"
+            },
+            "priority": {
+              "enum": [
+                "default",
+                "option",
+                "fallback"
+              ]
+            },
+            "surfaces": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "pane",
+                  "quicklook",
+                  "tab"
+                ]
+              }
+            },
+            "render": {
+              "enum": [
+                "in-realm",
+                "sandbox",
+                "webview"
+              ]
+            },
+            "maxSize": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Largest resource in bytes it can show; beyond it the host shows a \"too large\" fallback unless `streaming`."
+            },
+            "streaming": {
+              "type": "boolean",
+              "description": "Pages through content with Range requests, so `maxSize` does not apply."
+            }
+          }
+        }
+      }
+    }
+  },
+  "contributes": {
+    "settings": {
+      "preview.associations": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "default": {},
+        "description": "Preferred previewer per glob, e.g. {\"*.md\": \"atomo.preview.markdown\"}. Wins over selector ranking."
+      },
+      "preview.tokenIdleSeconds": {
+        "type": "integer",
+        "minimum": 10,
+        "default": 600,
+        "description": "A preview's content URL stops working after this many seconds without a request."
+      }
+    },
+    "commands": [
+      {
+        "id": "atomo.preview.quickLook",
+        "title": "Quick Look",
+        "category": "View",
+        "icon": "eye",
+        "handler": "frontend",
+        "enablement": "selection.count >= 1"
+      },
+      {
+        "id": "atomo.preview.openInTab",
+        "title": "Open in Preview Tab",
+        "category": "View",
+        "icon": "maximize",
+        "handler": "frontend",
+        "enablement": "selection.count == 1 && selection.allFiles"
+      }
+    ],
+    "atomo.workbench/keybindings": [
+      {
+        "command": "atomo.preview.quickLook",
+        "key": "space",
+        "when": "focus.part == 'list'"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "resource/context": [
+        {
+          "command": "atomo.preview.quickLook",
+          "group": "navigation",
+          "order": 5
+        },
+        {
+          "command": "atomo.preview.openInTab",
+          "group": "navigation",
+          "order": 6
+        }
+      ]
+    },
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview.pane",
+        "title": "Preview",
+        "slot": "inspector",
+        "order": 10,
+        "icon": "eye",
+        "when": "workbench.inspectorVisible && selection.count == 1"
+      }
+    ],
+    "atomo.workbench/tabs": [
+      {
+        "id": "atomo.preview.tab",
+        "title": "Preview",
+        "icon": "eye"
+      }
+    ]
+  }
+}

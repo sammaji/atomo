@@ -1,0 +1,12 @@
+/// Host services of API 0.1, kept unchanged so components built against
+/// it keep loading. The thumbnailer world still uses this version; new
+/// worlds use `atomo:host@0.2.0` (`wit/host`).
+package atomo:host@0.1.0;
+
+/// Structured logging into the plugin's own channel. Rate-limited
+/// and truncated by the host.
+interface log {
+  enum level { trace, debug, info, warn, %error }
+
+  log: func(level: level, message: string, fields: list<tuple<string, string>>);
+}

@@ -1,0 +1,11 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.app",
+  "version": "0.1.0",
+  "displayName": "App Host",
+  "description": "Host glue: logging to the terminal.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" }
+}
