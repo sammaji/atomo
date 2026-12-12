@@ -1,0 +1,12 @@
+[package]
+name = "atomo-net-provider-guest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atomo-plugin = { workspace = true, features = ["vfs-provider"] }

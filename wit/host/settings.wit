@@ -1,0 +1,8 @@
+package atomo:host@0.2.0;
+
+/// The plugin's own settings (keys it declares under `contributes.settings`),
+/// as JSON text: `"abc"`, `42`, `true`, `{…}`. Other plugins' settings read
+/// as `none`, like unset keys without a default.
+interface settings {
+  get: func(key: string) -> option<string>;
+}

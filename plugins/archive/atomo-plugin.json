@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.archive",
+  "version": "0.1.0",
+  "displayName": "Archives",
+  "description": "Browse ZIP archives (zip, jar, apk, epub…) as folders, read-only. A WASM component even though it is first-party: parsing untrusted archives is what sandboxes are for.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/archive.wasm",
+    "implements": ["atomo:vfs/container@0.2.0"],
+    "concurrency": "parallel",
+    "limits": { "memoryMiB": 512, "callTimeoutMs": 5000 }
+  },
+  "dependencies": { "atomo.vfs": "^0.1.0" },
+  "contributes": {
+    "atomo.vfs/containers": [
+      {
+        "id": "atomo.archive.zip",
+        "scheme": "zip",
+        "selector": {
+          "kinds": ["file"],
+          "mimeTypes": ["application/zip", "application/java-archive", "application/vnd.android.package-archive", "application/epub+zip"],
+          "extensions": ["zip", "jar", "apk", "epub"]
+        },
+        "priority": "default",
+        "writable": false
+      }
+    ]
+  }
+}

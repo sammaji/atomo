@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-kernel-call"
+description = "Enables the kernel_call command without any pre-configured scope."
+commands.allow = ["kernel_call"]
+
+[[permission]]
+identifier = "deny-kernel-call"
+description = "Denies the kernel_call command without any pre-configured scope."
+commands.deny = ["kernel_call"]

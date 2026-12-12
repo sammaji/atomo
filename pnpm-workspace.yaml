@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - samples/*
+  - examples/*
+
+# @remote-dom/react 1.2 declares React 17/18 but works with 19;
+# keep one @types/react so host components type-check against React 19.
+overrides:
+  "@remote-dom/react>@types/react": "^19"
+
+peerDependencyRules:
+  allowedVersions:
+    "@remote-dom/react>react": "19"

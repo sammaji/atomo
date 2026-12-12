@@ -1,0 +1,48 @@
+package atomo:host@0.2.0;
+
+/// HTTPS requests to the hosts the plugin declares in its `net` permission
+/// (`{ "id": "net", "hosts": ["www.googleapis.com", "*.example.com"] }`) and
+/// the user consented to. The host checks every request and every redirect
+/// hop, keeps no cookies, and caps sizes and time:
+///
+/// - only `https://` URLs; at most 5 redirects, each re-checked; an
+///   `authorization` header is dropped when a redirect leaves the host;
+/// - request and response bodies are capped (`too-large`);
+/// - time spent waiting for the network does not count toward the plugin's
+///   call deadline, but a call still has a wall-clock limit (`timeout`).
+///
+/// Synchronous: `fetch` blocks the instance until the whole response body
+/// has arrived.
+interface http {
+  record request {
+    /// `GET`, `HEAD`, `POST`, `PUT`, `PATCH` or `DELETE`.
+    method: string,
+    /// An absolute `https://` URL.
+    url: string,
+    /// Hop-by-hop and framing headers (`host`, `content-length`,
+    /// `transfer-encoding`, `connection`…) are refused.
+    headers: list<tuple<string, string>>,
+    body: option<list<u8>>,
+  }
+
+  record response {
+    status: u16,
+    /// Names are lowercase.
+    headers: list<tuple<string, string>>,
+    body: list<u8>,
+  }
+
+  variant http-error {
+    /// Not `https://`, or a host the plugin may not reach.
+    denied(string),
+    /// A malformed URL, method or header.
+    invalid-request(string),
+    /// The request or response body exceeds the host's cap.
+    too-large,
+    timeout,
+    /// DNS, connection, TLS or protocol failure.
+    network(string),
+  }
+
+  fetch: func(req: request) -> result<response, http-error>;
+}

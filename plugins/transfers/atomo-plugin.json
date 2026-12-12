@@ -1,0 +1,278 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.transfers",
+  "version": "0.1.0",
+  "displayName": "Transfers",
+  "description": "File operations in the UI: the Transfers panel and status item (progress, pause/resume/cancel), the Activity log with Undo, conflict / confirmation / item-error dialogs, inline rename and New Folder, paste here, Delete Permanently behind a confirmation, Open With and Open in Terminal, and the file context menus.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "dependencies": {
+    "atomo.ops": "^0.1.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.transfers.rename",
+        "title": "Rename\u2026",
+        "category": "File",
+        "icon": "pencil",
+        "handler": "frontend",
+        "enablement": "selection.count == 1 && pane.location.caps.rename"
+      },
+      {
+        "id": "atomo.transfers.newFolder",
+        "title": "New Folder",
+        "category": "File",
+        "icon": "folder",
+        "handler": "frontend",
+        "enablement": "pane.location.caps.write"
+      },
+      {
+        "id": "atomo.transfers.newFile",
+        "title": "New File\u2026",
+        "category": "File",
+        "icon": "file",
+        "handler": "frontend",
+        "enablement": "pane.location.caps.write",
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "template": {
+              "type": "string",
+              "description": "An atomo.ops/templates ID (\"\" = empty file); omitted = choose"
+            }
+          }
+        }
+      },
+      {
+        "id": "atomo.transfers.paste",
+        "title": "Paste",
+        "category": "Edit",
+        "icon": "paste",
+        "handler": "frontend",
+        "enablement": "plugin.atomo.ops.clipboard && pane.location.caps.write"
+      },
+      {
+        "id": "atomo.transfers.deletePermanently",
+        "title": "Delete Permanently\u2026",
+        "category": "File",
+        "icon": "trash",
+        "handler": "frontend",
+        "enablement": "selection.count > 0 && pane.location.caps.write"
+      },
+      {
+        "id": "atomo.transfers.openWith",
+        "title": "Open With\u2026",
+        "category": "File",
+        "icon": "external",
+        "handler": "frontend",
+        "enablement": "selection.count > 0 && pane.location.scheme == 'file'"
+      },
+      {
+        "id": "atomo.transfers.openTerminalHere",
+        "title": "Open in Terminal",
+        "category": "File",
+        "icon": "terminal",
+        "handler": "frontend",
+        "enablement": "pane.location.scheme == 'file'"
+      },
+      {
+        "id": "atomo.transfers.showTransfers",
+        "title": "Show Transfers",
+        "category": "View",
+        "icon": "download",
+        "handler": "frontend"
+      },
+      {
+        "id": "atomo.transfers.showActivity",
+        "title": "Show Activity Log",
+        "category": "View",
+        "icon": "clock",
+        "handler": "frontend"
+      },
+      {
+        "id": "atomo.transfers.clearFinished",
+        "title": "Clear Finished Transfers",
+        "category": "View",
+        "handler": "frontend"
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.transfers.panel",
+        "title": "Transfers",
+        "slot": "panel",
+        "icon": "download",
+        "order": 10
+      }
+    ],
+    "atomo.workbench/statusBarItems": [
+      {
+        "id": "atomo.transfers.status",
+        "alignment": "right",
+        "priority": 50,
+        "component": true,
+        "tooltip": "Transfers and activity"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "resource/context": [
+        {
+          "command": "atomo.transfers.openWith",
+          "group": "navigation",
+          "order": 3
+        },
+        {
+          "command": "atomo.os.reveal",
+          "title": "Show in Finder",
+          "group": "2_os",
+          "order": 1,
+          "when": "pane.location.scheme == 'file' && platform.os == 'macos'"
+        },
+        {
+          "command": "atomo.os.reveal",
+          "title": "Show in Explorer",
+          "group": "2_os",
+          "order": 1,
+          "when": "pane.location.scheme == 'file' && platform.os == 'windows'"
+        },
+        {
+          "command": "atomo.os.reveal",
+          "group": "2_os",
+          "order": 1,
+          "when": "pane.location.scheme == 'file' && platform.os != 'macos' && platform.os != 'windows'"
+        },
+        {
+          "command": "atomo.os.openTerminal",
+          "group": "2_os",
+          "order": 2,
+          "when": "selection.count == 1 && pane.location.scheme == 'file'"
+        },
+        {
+          "command": "atomo.transfers.rename",
+          "group": "5_edit",
+          "order": 1,
+          "when": "selection.count == 1"
+        },
+        {
+          "command": "atomo.ops.duplicate",
+          "group": "5_edit",
+          "order": 2
+        },
+        {
+          "command": "atomo.ops.cut",
+          "group": "9_cutcopypaste",
+          "order": 1
+        },
+        {
+          "command": "atomo.ops.copy",
+          "group": "9_cutcopypaste",
+          "order": 2
+        },
+        {
+          "command": "atomo.transfers.paste",
+          "group": "9_cutcopypaste",
+          "order": 3,
+          "when": "plugin.atomo.ops.clipboard"
+        },
+        {
+          "command": "atomo.ops.trash",
+          "group": "z_danger",
+          "order": 1
+        },
+        {
+          "command": "atomo.transfers.deletePermanently",
+          "group": "z_danger",
+          "order": 2
+        }
+      ],
+      "location/context": [
+        {
+          "command": "atomo.transfers.newFolder",
+          "group": "1_new",
+          "order": 1
+        },
+        {
+          "submenu": "atomo.transfers.newFileMenu",
+          "title": "New File",
+          "group": "1_new",
+          "order": 2,
+          "when": "pane.location.caps.write"
+        },
+        {
+          "command": "atomo.transfers.openTerminalHere",
+          "group": "2_os",
+          "order": 1,
+          "when": "pane.location.scheme == 'file'"
+        },
+        {
+          "command": "atomo.transfers.paste",
+          "group": "9_cutcopypaste",
+          "order": 1
+        },
+        {
+          "command": "atomo.transfers.showActivity",
+          "group": "y_activity",
+          "order": 1
+        }
+      ],
+      "atomo.transfers.newFileMenu": [
+        {
+          "command": "atomo.transfers.newFile",
+          "title": "Empty File",
+          "args": {
+            "template": ""
+          },
+          "order": 1
+        },
+        {
+          "command": "atomo.transfers.newFile",
+          "title": "Text File",
+          "args": {
+            "template": "atomo.ops.text"
+          },
+          "order": 2
+        },
+        {
+          "command": "atomo.transfers.newFile",
+          "title": "Markdown File",
+          "args": {
+            "template": "atomo.ops.markdown"
+          },
+          "order": 3
+        },
+        {
+          "command": "atomo.transfers.newFile",
+          "title": "Other Template\u2026",
+          "group": "2_more",
+          "order": 1
+        }
+      ]
+    },
+    "atomo.workbench/keybindings": [
+      {
+        "command": "atomo.ops.duplicate",
+        "key": "ctrl+d",
+        "mac": "cmd+d",
+        "when": "focus.part == 'list'"
+      },
+      {
+        "command": "atomo.transfers.deletePermanently",
+        "key": "shift+delete",
+        "mac": "cmd+alt+backspace",
+        "when": "focus.part == 'list'"
+      }
+    ]
+  }
+}

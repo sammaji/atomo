@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.plugins-ui",
+  "version": "0.1.0",
+  "displayName": "Plugins",
+  "description": "The Plugins tab: every installed plugin with its state, tier, halves, dependencies, permissions and contributions; enable or disable them. Privileged.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.plugins-ui.show",
+        "title": "Plugins",
+        "category": "Preferences",
+        "handler": "frontend",
+        "icon": "plugin",
+        "args": {
+          "type": "object",
+          "properties": {
+            "plugin": {
+              "type": "string",
+              "title": "Plugin ID to select"
+            }
+          }
+        }
+      }
+    ],
+    "atomo.workbench/tabs": [
+      {
+        "id": "atomo.plugins-ui.plugins",
+        "title": "Plugins",
+        "icon": "plugin"
+      }
+    ]
+  }
+}

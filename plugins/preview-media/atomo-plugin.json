@@ -1,0 +1,69 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.preview-media",
+  "version": "0.1.0",
+  "displayName": "Media Preview",
+  "description": "Plays video and audio with the webview's native controls, fed by Range requests on the capability URL.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.preview/previewers": [
+      {
+        "id": "atomo.preview-media",
+        "title": "Media Player",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "extensions": [
+            "mp4",
+            "m4v",
+            "mov",
+            "webm",
+            "ogv",
+            "mkv",
+            "avi",
+            "mp3",
+            "m4a",
+            "m4b",
+            "aac",
+            "wav",
+            "oga",
+            "ogg",
+            "opus",
+            "flac",
+            "aif",
+            "aiff",
+            "caf"
+          ],
+          "mimeTypes": [
+            "video/*",
+            "audio/*"
+          ]
+        },
+        "priority": "default",
+        "surfaces": [
+          "pane",
+          "quicklook",
+          "tab"
+        ],
+        "render": "in-realm",
+        "streaming": true
+      }
+    ],
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.preview-media",
+        "title": "Media Player",
+        "slot": "atomo.preview.previewers"
+      }
+    ]
+  }
+}

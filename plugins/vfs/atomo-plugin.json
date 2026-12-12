@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.vfs",
+  "version": "0.1.0",
+  "displayName": "Virtual File System",
+  "description": "Everything is a URI: routes scheme-keyed providers, validates untrusted names, owns the closed error model.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": { "runtime": "native" },
+  "extensionPoints": {
+    "providers": {
+      "description": "File-system providers, one per URI scheme",
+      "resolution": "exclusive",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["scheme", "label"],
+          "properties": {
+            "scheme": { "type": "string", "pattern": "^[a-z][a-z0-9+.-]*$" },
+            "label": { "type": "string" },
+            "icon": { "type": "string" },
+            "virtual": { "type": "boolean" },
+            "capabilities": { "type": "array", "items": { "type": "string" } },
+            "watch": { "enum": ["native", "poll", "none"] },
+            "mountForm": {},
+            "authority": { "type": "string" }
+          }
+        }
+      }
+    },
+    "containers": {
+      "description": "Container formats browsable as folders: zip:<outer>!/inner",
+      "resolution": "ranked",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "scheme", "selector"],
+          "properties": {
+            "id": { "type": "string" }, "scheme": { "type": "string" }, "selector": { "type": "object" },
+            "priority": { "enum": ["default", "option", "fallback"] }, "writable": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

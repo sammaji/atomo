@@ -26,7 +26,7 @@ pub struct KernelConfig {
     pub data_dir: Option<PathBuf>,
     pub config_dir: Option<PathBuf>,
     pub cache_dir: Option<PathBuf>,
-    /// Start with core-tier plugins only.
+    /// Only run core plugins
     pub safe_mode: bool,
 }
 

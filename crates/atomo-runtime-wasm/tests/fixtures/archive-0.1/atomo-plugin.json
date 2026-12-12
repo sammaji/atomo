@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.archive01",
+  "version": "0.1.0",
+  "displayName": "Archives (API 0.1)",
+  "description": "The ZIP container provider as built against API 0.1, kept to prove 0.1 components still load.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/archive.wasm",
+    "implements": [
+      "atomo:vfs/container@0.1.0"
+    ],
+    "concurrency": "parallel",
+    "limits": {
+      "memoryMiB": 512,
+      "callTimeoutMs": 5000
+    }
+  },
+  "dependencies": {
+    "atomo.vfs": "^0.1.0"
+  },
+  "contributes": {
+    "atomo.vfs/containers": [
+      {
+        "id": "atomo.archive01.zip",
+        "scheme": "zip01",
+        "selector": {
+          "kinds": [
+            "file"
+          ],
+          "mimeTypes": [
+            "application/zip",
+            "application/java-archive",
+            "application/vnd.android.package-archive",
+            "application/epub+zip"
+          ],
+          "extensions": [
+            "zip",
+            "jar",
+            "apk",
+            "epub"
+          ]
+        },
+        "priority": "default",
+        "writable": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+/* atomo.view-list: what depends on row state and list focus. Static layout
+   lives in Tailwind classes; colors come from the theme variables. */
+
+.listview .tr {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 24px;
+  contain: strict;
+  display: grid;
+  grid-template-columns: var(--listview-cols);
+  align-items: center;
+  border-radius: 6px;
+  color: var(--foreground);
+}
+.listview .tr.selected { background: var(--selection-muted); color: var(--selection-muted-foreground); }
+.listview-scroller:focus-within .tr.selected { background: var(--selection); color: var(--selection-foreground); }
+.listview-scroller:focus-within .tr.selected .td,
+.listview-scroller:focus-within .tr.selected .row-icon { color: var(--selection-foreground) !important; }
+.listview-scroller:focus-visible .tr.focused:not(.selected) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ring) 60%, transparent); }
+.listview .tr.stale { opacity: 0.5; }
+.listview .tr.hidden-entry .name,
+.listview .tr.hidden-entry .row-icon,
+.listview .tr.cut .name,
+.listview .tr.cut .row-icon { opacity: 0.5; }
+.listview .tr.renaming .name { visibility: hidden; }
+.listview .tr.drop-target,
+.listview.drop-target { box-shadow: inset 0 0 0 2px var(--primary); }
+.listview .tr.drop-target { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
+.listview .td { padding: 0 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.listview .td.col-size,
+.listview .td.col-modified,
+.listview .td.col-kind { color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }
+.listview .td.col-size { text-align: right; }
+.listview .td.col-name { display: flex; align-items: center; gap: 7px; }
+.listview .name { overflow: hidden; text-overflow: ellipsis; }
+.listview .placeholder { height: 8px; margin: 0 10px; width: 40%; padding: 0; border-radius: 4px; background: var(--muted); }
+
+.listview-drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.listview-drag-ghost[data-copy="true"]::before { content: "+ "; color: var(--primary); font-weight: 600; }
+body.listview-dragging,
+body.listview-dragging * { cursor: default !important; -webkit-user-select: none; user-select: none; }

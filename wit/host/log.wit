@@ -1,0 +1,10 @@
+/// Host services worlds import. Version 0.x is "proposed".
+package atomo:host@0.2.0;
+
+/// Structured logging into the plugin's own channel. Rate-limited
+/// and truncated by the host.
+interface log {
+  enum level { trace, debug, info, warn, %error }
+
+  log: func(level: level, message: string, fields: list<tuple<string, string>>);
+}

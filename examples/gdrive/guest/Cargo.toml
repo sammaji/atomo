@@ -1,0 +1,49 @@
+[package]
+name = "gdrive-guest"
+description = "example.gdrive: Google Drive as a read-only `gdrive://` file system, built as a WASM vfs-provider component."
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Examples are not members of the Atomo workspace: building them never
+# affects `cargo build --workspace` at the repository root.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atomo-plugin = { path = "../../../crates/atomo-plugin", features = ["vfs-provider"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# The integration test runs the built component in a real kernel.
+[dev-dependencies]
+atomo-auth = { path = "../../../plugins/auth", features = ["test-loopback"] }
+atomo-fs-local = { path = "../../../plugins/fs-local" }
+atomo-kernel = { path = "../../../crates/atomo-kernel" }
+atomo-ops = { path = "../../../plugins/ops" }
+atomo-runtime-wasm = { path = "../../../crates/atomo-runtime-wasm" }
+atomo-types = { path = "../../../plugins/types" }
+atomo-vfs = { path = "../../../plugins/vfs", features = ["conformance"] }
+parking_lot = "0.12"
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "test-util"] }
+
+# Same as the repository's profiles, so builds can share its `target/`.
+[profile.release]
+debug = 1
+
+[profile.wasm-plugin]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = 0
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = "line-tables-only"

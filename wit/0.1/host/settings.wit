@@ -1,0 +1,15 @@
+package atomo:host@0.1.0;
+
+/// The plugin's own and public settings, JSON-encoded. Not linked for
+/// pure worlds (thumbnailer, container-provider).
+interface settings {
+  get: func(key: string) -> option<string>;
+}
+
+/// Keychain-backed secrets, namespaced per plugin by the broker.
+/// Defined for `vfs-provider`; not linked by the 0.1 host.
+interface secrets {
+  get: func(key: string) -> option<string>;
+  set: func(key: string, value: string);
+  delete: func(key: string);
+}

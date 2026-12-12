@@ -1,0 +1,35 @@
+{
+  "name": "@atomo/sdk",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sandbox": "./src/sandbox/index.ts",
+    "./sandbox-protocol": "./src/sandbox/protocol.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@atomo/ui": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@remote-dom/core": "1.12.0",
+    "@remote-dom/react": "1.2.2"
+  },
+  "bin": {
+    "atomo-sandbox-bundle": "./build/bundle-sandbox.mjs"
+  }
+}

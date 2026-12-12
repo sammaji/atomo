@@ -1,0 +1,160 @@
+{
+  "manifestVersion": 1,
+  "id": "example.gdrive",
+  "version": "0.1.0",
+  "displayName": "Google Drive (example)",
+  "description": "Browse Google Drive as a read-only folder at gdrive:///: My Drive, Shared with me and shared drives. A WASM file-system provider reaching Google through the host's brokered HTTPS, signed in with your own OAuth client.",
+  "publisher": "example",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/gdrive.wasm",
+    "implements": [
+      "atomo:vfs/provider@0.2.0"
+    ],
+    "limits": {
+      "memoryMiB": 256,
+      "callTimeoutMs": 20000
+    }
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "dependencies": {
+    "atomo.vfs": "^0.1.0",
+    "atomo.auth": "^0.1.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": {
+    "required": [
+      {
+        "id": "net",
+        "hosts": [
+          "www.googleapis.com",
+          "oauth2.googleapis.com",
+          "accounts.google.com"
+        ],
+        "reason": "www.googleapis.com serves your Drive's files and folders; oauth2.googleapis.com and accounts.google.com are Google's sign-in, used only when you connect or the sign-in is renewed."
+      }
+    ]
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.gdrive.connect",
+        "title": "Connect",
+        "category": "Google Drive",
+        "icon": "cloud",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.gdrive.open",
+        "title": "Open",
+        "category": "Google Drive",
+        "icon": "cloud",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.gdrive.disconnect",
+        "title": "Disconnect",
+        "category": "Google Drive",
+        "handler": "frontend"
+      }
+    ],
+    "settings": {
+      "example.gdrive.clientId": {
+        "type": "string",
+        "default": "",
+        "description": "The client ID of your Google OAuth client. In the Google Cloud Console (console.cloud.google.com): create or pick a project, enable the Google Drive API (APIs & Services → Library), configure the OAuth consent screen (External, and add your account as a test user), then create credentials → OAuth client ID → Application type \"Desktop app\". Paste its client ID here."
+      },
+      "example.gdrive.clientSecret": {
+        "type": "string",
+        "default": "",
+        "description": "The client secret of the same \"Desktop app\" OAuth client. Google requires it for desktop clients, but it is not confidential: sign-in is protected by PKCE and a loopback redirect, not by the secret."
+      },
+      "example.gdrive.googleDocsAs": {
+        "type": "string",
+        "enum": [
+          "office",
+          "pdf"
+        ],
+        "default": "office",
+        "description": "How Google Docs, Sheets, Slides and Drawings appear: \"office\" as .docx, .xlsx, .pptx and .png files; \"pdf\" as .pdf files. Other Google types (Forms, Sites…) are not shown."
+      }
+    },
+    "atomo.vfs/providers": [
+      {
+        "scheme": "gdrive",
+        "label": "Google Drive",
+        "icon": "cloud",
+        "capabilities": [
+          "random-access"
+        ],
+        "watch": "none"
+      }
+    ],
+    "atomo.auth/providers": [
+      {
+        "id": "google",
+        "title": "Google",
+        "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+        "tokenUrl": "https://oauth2.googleapis.com/token",
+        "revokeUrl": "https://oauth2.googleapis.com/revoke",
+        "scopes": [
+          "openid",
+          "email",
+          "https://www.googleapis.com/auth/drive.readonly"
+        ],
+        "clientIdSetting": "example.gdrive.clientId",
+        "clientSecretSetting": "example.gdrive.clientSecret",
+        "extraAuthParams": {
+          "access_type": "offline",
+          "prompt": "consent"
+        }
+      }
+    ],
+    "atomo.workbench/sidebarItems": [
+      {
+        "id": "example.gdrive.sidebar",
+        "title": "Google Drive",
+        "icon": "cloud",
+        "children": [
+          {
+            "id": "example.gdrive.sidebar.myDrive",
+            "title": "My Drive",
+            "icon": "drive",
+            "uri": "gdrive:///My%20Drive/",
+            "when": "plugin.example.gdrive.signedIn"
+          },
+          {
+            "id": "example.gdrive.sidebar.shared",
+            "title": "Shared with me",
+            "icon": "users",
+            "uri": "gdrive:///Shared%20with%20me/",
+            "when": "plugin.example.gdrive.signedIn"
+          },
+          {
+            "id": "example.gdrive.sidebar.drives",
+            "title": "Shared drives",
+            "icon": "folder",
+            "uri": "gdrive:///Shared%20drives/",
+            "when": "plugin.example.gdrive.signedIn"
+          },
+          {
+            "id": "example.gdrive.sidebar.signIn",
+            "title": "Sign in…",
+            "icon": "sign-in",
+            "command": "example.gdrive.connect",
+            "when": "!plugin.example.gdrive.signedIn"
+          }
+        ]
+      }
+    ]
+  }
+}

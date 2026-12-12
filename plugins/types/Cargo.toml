@@ -1,0 +1,22 @@
+[package]
+name = "atomo-types"
+description = "atomo.types platform plugin: file-type definitions and detection, magic sniffing, and the selector language with ranking."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arc-swap.workspace = true
+atomo-kernel.workspace = true
+atomo-protocol.workspace = true
+globset.workspace = true
+infer.workspace = true
+mime_guess.workspace = true
+serde = { workspace = true, features = ["rc"] }
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

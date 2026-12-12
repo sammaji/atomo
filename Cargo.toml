@@ -1,0 +1,133 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/atomo-kernel",
+  "crates/atomo-manifest",
+  "crates/atomo-when",
+  "crates/atomo-when-wasm",
+  "crates/atomo-protocol",
+  "crates/atomo-app",
+  "plugins/vfs",
+  "plugins/fs-local",
+  "plugins/listing",
+  "plugins/types",
+  "plugins/os",
+  "plugins/ops",
+  "plugins/thumbnails",
+  "plugins/fs-memory",
+  "plugins/preview",
+  "plugins/exec",
+  "plugins/auth",
+  "crates/atomo-runtime-wasm",
+  "crates/atomo-plugin",
+  "crates/atomo-wit-ts",
+  "plugins/archive/guest",
+  "plugins/thumbnails-image/guest",
+  "crates/atomo-runtime-wasm/tests/guests/misbehave",
+  "crates/atomo-runtime-wasm/tests/guests/mem-provider",
+  "crates/atomo-runtime-wasm/tests/guests/net-provider",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+atomo-kernel = { path = "crates/atomo-kernel" }
+atomo-protocol = { path = "crates/atomo-protocol" }
+atomo-manifest = { path = "crates/atomo-manifest" }
+atomo-when = { path = "crates/atomo-when" }
+atomo-vfs = { path = "plugins/vfs" }
+atomo-fs-local = { path = "plugins/fs-local" }
+atomo-listing = { path = "plugins/listing" }
+atomo-types = { path = "plugins/types" }
+atomo-os = { path = "plugins/os" }
+atomo-ops = { path = "plugins/ops" }
+atomo-thumbnails = { path = "plugins/thumbnails" }
+atomo-fs-memory = { path = "plugins/fs-memory" }
+atomo-preview = { path = "plugins/preview" }
+atomo-exec = { path = "plugins/exec" }
+atomo-runtime-wasm = { path = "crates/atomo-runtime-wasm" }
+atomo-plugin = { path = "crates/atomo-plugin" }
+atomo-auth = { path = "plugins/auth" }
+
+arc-swap = "1.7"
+icu_collator = "2"
+icu_locale_core = "2"
+jsonschema = { version = "0.58", default-features = false }
+parking_lot = "0.12"
+rayon = "1.10"
+rusqlite = { version = "0.40", features = ["bundled"] }
+semver = "1"
+regex-lite = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tokio-util = "0.7"
+ts-rs = "12"
+url = "2"
+dirs = "7"
+globset = { version = "0.4", default-features = false }
+infer = { version = "0.22", default-features = false, features = ["std"] }
+mime_guess = { version = "2", default-features = false }
+plist = { version = "1", default-features = false }
+icu_normalizer = "2"
+libc = "0.2"
+notify = { version = "8.2", default-features = false, features = ["macos_fsevent"] }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSFileManager", "NSURL", "NSError", "NSString"] }
+percent-encoding = "2"
+trash = "5.2"
+getrandom = "0.3"
+base64 = "0.22"
+open = "5.3"
+# HTTPS for plugins: rustls (ring) with the webpki roots, no OpenSSL.
+ureq = { version = "3.3", default-features = false, features = ["rustls"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp"] }
+md-5 = "0.10"
+moka = { version = "0.12", default-features = false, features = ["sync"] }
+sha2 = "0.10"
+wasmtime = { version = "48.0.5", default-features = false, features = ["std", "runtime", "cranelift", "component-model", "pooling-allocator", "parallel-compilation", "wat", "addr2line", "demangle", "backtrace"] }
+wasmtime-wasi = { version = "48.0.5", default-features = false, features = ["p2"] }
+wasmparser = { version = "0.254", default-features = false, features = ["std", "component-model", "validate"] }
+wat = "1"
+wit-bindgen = { version = "0.62", default-features = false, features = ["macros", "realloc", "std", "bitflags"] }
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }
+keyring = { version = "3.6", default-features = false }
+wit-parser = "0.259"
+
+[profile.release]
+debug = 1
+
+# The shell's copy of the when-clause engine: small over fast.
+# `cargo build -p atomo-when-wasm --target wasm32-unknown-unknown --profile release-wasm`
+[profile.release-wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = 0
+strip = true
+
+# First-party WASM plugins (`scripts/build-wasm-plugins.sh`): fast decoders,
+# small components; a guest panic aborts (a trap the host attributes).
+[profile.wasm-plugin]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = 0
+strip = true
+
+# Sorting and collation are slow unoptimized; keep dev builds usable.
+[profile.dev.package."*"]
+opt-level = 2
+# Full debug info for every dependency filled the disk (40+ GB); line tables
+# keep backtraces readable.
+debug = "line-tables-only"

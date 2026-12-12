@@ -1,0 +1,27 @@
+[package]
+name = "atomo-preview"
+description = "atomo.preview platform plugin: previewer extension point and scoped capability URLs for file content."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+atomo-kernel.workspace = true
+atomo-protocol.workspace = true
+atomo-types.workspace = true
+atomo-vfs.workspace = true
+getrandom.workspace = true
+parking_lot.workspace = true
+percent-encoding.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+ts-rs.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+atomo-fs-memory.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+tokio-util.workspace = true

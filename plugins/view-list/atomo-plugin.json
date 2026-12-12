@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.view-list",
+  "version": "0.1.0",
+  "displayName": "List View",
+  "description": "The details view: virtualized rows with sortable, resizable columns, multi-select, type-ahead, inline rename and drag and drop.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.workbench/locationViews": [
+      {
+        "id": "atomo.view-list",
+        "title": "List",
+        "icon": "list",
+        "mode": "list",
+        "order": 1
+      }
+    ]
+  }
+}

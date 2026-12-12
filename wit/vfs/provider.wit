@@ -1,0 +1,72 @@
+package atomo:vfs@0.2.0;
+
+/// A file-system provider for the URI scheme the plugin contributes to
+/// `atomo.vfs/providers` (`gdrive://…`): listing, thumbnails, previews and
+/// copies of its files then work like local ones.
+///
+/// - **State**: the host runs one instance per plugin and calls it one call
+///   at a time, so the provider may keep caches (folder IDs, listings)
+///   between calls. A trap or a missed deadline discards the instance; the
+///   next call starts a fresh one, and open listings and writers of the old
+///   one fail.
+/// - **URIs** are canonical and of the provider's own scheme; path segments
+///   are percent-encoded. Names the provider returns are validated by the
+///   host (entries with invalid names are dropped).
+/// - **Optional operations**: `write`, `create-dir` and `delete` are called
+///   only when `capabilities` includes `write`, `rename` only with `rename`;
+///   otherwise return `unsupported`.
+interface provider {
+  use atomo:core/types@0.1.0.{uri, entry, fs-error};
+
+  flags provider-caps {
+    /// `write`, `create-dir` and `delete`.
+    write,
+    rename,
+    /// Reads at an offset are cheap (no streaming from the start).
+    random-access,
+    /// Names differing only in case are the same entry.
+    case-insensitive,
+  }
+
+  /// What `write` does when the target exists.
+  enum write-mode {
+    /// Fail with `already-exists`, when opening and again when committing.
+    create-new,
+    /// Replace it on `commit`.
+    overwrite,
+  }
+
+  /// A listing in progress.
+  resource entries {
+    /// Up to `max` more entries; an empty list means the listing is done.
+    next: func(max: u32) -> result<list<entry>, fs-error>;
+  }
+
+  /// A write in progress: nothing is visible at the target before `commit`.
+  resource writer {
+    /// Append `data` to what was written so far.
+    write: func(data: list<u8>) -> result<_, fs-error>;
+    /// Make the content visible at the target; returns its entry.
+    commit: func() -> result<entry, fs-error>;
+    /// Discard what was written; the target is untouched.
+    abort: func();
+  }
+
+  /// Asked once per instance.
+  capabilities: func() -> provider-caps;
+  /// Metadata of `target` itself (its name is the last path segment, empty
+  /// for the root).
+  stat: func(target: uri) -> result<entry, fs-error>;
+  %list: func(dir: uri) -> result<entries, fs-error>;
+  /// Up to `len` bytes at `offset`; fewer at the end, empty at or past it.
+  read: func(target: uri, offset: u64, len: u32) -> result<list<u8>, fs-error>;
+  /// Start writing `target` (its parent exists).
+  write: func(target: uri, mode: write-mode) -> result<writer, fs-error>;
+  /// Create one directory (`already-exists` if the name is taken).
+  create-dir: func(target: uri) -> result<entry, fs-error>;
+  /// Rename or move within the provider; returns the target's entry. Without
+  /// `overwrite`, an existing target fails `already-exists`.
+  rename: func(source: uri, target: uri, overwrite: bool) -> result<entry, fs-error>;
+  /// Delete permanently; a non-empty directory needs `recursive`.
+  delete: func(target: uri, recursive: bool) -> result<_, fs-error>;
+}

@@ -1,0 +1,4 @@
+# Share the repository's build directory: the integration test links the
+# kernel and the WASM runtime, which are already built there.
+[build]
+target-dir = "../../../target"

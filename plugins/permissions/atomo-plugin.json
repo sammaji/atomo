@@ -1,0 +1,48 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.permissions",
+  "version": "0.1.0",
+  "displayName": "Permissions",
+  "description": "The trusted consent UI: answers the capability broker's in-context permission prompts and shows install and update consent for plugins whose permissions need review. Privileged.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "atomo.permissions.review",
+        "title": "Review Plugin Permissions",
+        "category": "Preferences",
+        "handler": "frontend",
+        "icon": "info",
+        "args": {
+          "type": "object",
+          "properties": {
+            "plugin": {
+              "type": "string",
+              "title": "Plugin ID (default: every plugin waiting for consent)"
+            }
+          }
+        }
+      }
+    ],
+    "atomo.workbench/statusBarItems": [
+      {
+        "id": "atomo.permissions.pending",
+        "alignment": "left",
+        "priority": 100,
+        "component": true,
+        "tooltip": "Plugins waiting for permission review"
+      }
+    ]
+  }
+}

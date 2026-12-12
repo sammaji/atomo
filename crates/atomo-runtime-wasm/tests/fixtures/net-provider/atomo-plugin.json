@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 1,
+  "id": "acme.web",
+  "version": "0.1.0",
+  "displayName": "Web Files",
+  "description": "Files of a small web API, served by a vfs-provider component over brokered HTTP (runtime tests).",
+  "engines": { "atomo": "^0.1.0" },
+  "backend": {
+    "runtime": "wasm",
+    "module": "backend/net_provider.wasm",
+    "implements": ["atomo:vfs/provider@0.2.0"],
+    "limits": { "callTimeoutMs": 2000 }
+  },
+  "dependencies": { "atomo.vfs": "^0.1.0", "atomo.auth": "^0.1.0" },
+  "permissions": {
+    "required": [{ "id": "net", "hosts": ["127.0.0.1"], "reason": "The web API" }]
+  },
+  "contributes": {
+    "settings": {
+      "acme.web.baseUrl": { "type": "string", "default": "", "description": "Where the API is" },
+      "acme.web.signIn": { "type": "string", "default": "", "description": "The sign-in provider to send tokens of" },
+      "acme.web.clientId": { "type": "string", "default": "client-1", "description": "OAuth client ID" }
+    },
+    "atomo.vfs/providers": [
+      { "scheme": "web", "label": "Web", "capabilities": ["random-access"] }
+    ],
+    "atomo.auth/providers": [
+      {
+        "id": "test", "title": "Test", "authorizeUrl": "http://127.0.0.1:9/authorize",
+        "tokenUrl": "http://127.0.0.1:9/token", "scopes": ["files"], "clientIdSetting": "acme.web.clientId"
+      }
+    ]
+  }
+}

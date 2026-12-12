@@ -1,0 +1,46 @@
+[package]
+name = "atomo-runtime-wasm"
+description = "The `wasm` runtime host: Wasmtime components behind the kernel's RuntimeHost trait."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# The container and thumbnailer conformance kits.
+conformance = ["dep:atomo-fs-memory", "dep:flate2"]
+
+[dependencies]
+atomo-auth.workspace = true
+atomo-fs-memory = { workspace = true, optional = true }
+atomo-kernel.workspace = true
+atomo-thumbnails.workspace = true
+atomo-vfs.workspace = true
+flate2 = { version = "1", optional = true }
+image.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+url.workspace = true
+wasmparser.workspace = true
+wasmtime.workspace = true
+wasmtime-wasi.workspace = true
+
+[dev-dependencies]
+atomo-runtime-wasm = { path = ".", features = ["conformance"] }
+atomo-auth = { workspace = true, features = ["test-loopback"] }
+atomo-vfs = { workspace = true, features = ["conformance"] }
+atomo-fs-local.workspace = true
+atomo-ops.workspace = true
+atomo-fs-memory.workspace = true
+atomo-listing.workspace = true
+atomo-protocol.workspace = true
+tempfile.workspace = true
+wat.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+atomo-types.workspace = true
+atomo-thumbnails.workspace = true

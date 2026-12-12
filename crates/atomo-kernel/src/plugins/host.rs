@@ -20,9 +20,8 @@ pub trait NativePlugin: Send + Sync + 'static {
 /// Runs backend halves that are not compiled in (e.g. `wasm`).
 ///
 /// `activate` must not run plugin code, so that no third-party code runs at
-/// startup: it validates the package and registers lazy proxies (a thumbnail
-/// generator, a VFS provider…) with the platform plugins, which instantiate
-/// the backend on first use.
+/// startup: it validates the package and registers lazy proxies with the platform
+/// plugins, which instantiate the backend on first use.
 pub trait RuntimeHost: Send + Sync + 'static {
     fn runtime(&self) -> BackendRuntime;
     fn activate(

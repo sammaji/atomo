@@ -1,0 +1,16 @@
+{
+  "name": "@atomo-samples/hello-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "atomo-sandbox-bundle src/index.tsx frontend/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@atomo/sdk": "workspace:*",
+    "@atomo/ui": "workspace:*",
+    "@types/react": "^19",
+    "react": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

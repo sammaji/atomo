@@ -1,0 +1,41 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.statusbar-basics",
+  "version": "0.1.0",
+  "displayName": "Status Bar Basics",
+  "description": "Status bar items: item count, selection count and size, loading state.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.workbench/statusBarItems": [
+      {
+        "id": "atomo.statusbar-basics.items",
+        "alignment": "left",
+        "priority": 100,
+        "component": true,
+        "tooltip": "Items in this folder"
+      },
+      {
+        "id": "atomo.statusbar-basics.selection",
+        "alignment": "left",
+        "priority": 90,
+        "component": true,
+        "tooltip": "Selection"
+      },
+      {
+        "id": "atomo.statusbar-basics.loading",
+        "alignment": "left",
+        "priority": 80,
+        "component": true,
+        "tooltip": "Listing state"
+      }
+    ]
+  }
+}

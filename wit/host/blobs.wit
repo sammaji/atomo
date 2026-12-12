@@ -1,0 +1,20 @@
+package atomo:host@0.2.0;
+
+/// Read-only, random-access content minted by the host: a
+/// plugin can read exactly the one resource it was handed, never a path.
+///
+/// Synchronous: `read-at` blocks the calling instance while the host fetches
+/// the range.
+interface blobs {
+  use atomo:core/types@0.1.0.{fs-error};
+
+  resource blob {
+    /// Total size in bytes, when known.
+    size: func() -> option<u64>;
+    /// Up to `len` bytes at `offset`; fewer at the end, empty at or past it.
+    /// The host caps `len` per call and the total bytes read per call, and
+    /// reads beyond the contribution's declared budget (`reads.prefixBytes`,
+    /// `maxSize`) fail with `permission-denied`.
+    read-at: func(offset: u64, len: u32) -> result<list<u8>, fs-error>;
+  }
+}

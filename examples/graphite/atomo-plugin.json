@@ -1,0 +1,202 @@
+{
+  "manifestVersion": 1,
+  "id": "example.graphite",
+  "version": "0.1.0",
+  "displayName": "Graphite (example)",
+  "description": "Stacked branches and pull requests with the Graphite CLI (gt) in a tab: see your stacks and their PRs, create, modify, restack, move, fold and delete branches, submit and sync. A sandboxed plugin that runs gt and git through the exec API.",
+  "publisher": "example",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "dependencies": {
+    "atomo.exec": "^0.1.0"
+  },
+  "permissions": {
+    "required": [
+      {
+        "id": "exec",
+        "binaries": [
+          "gt",
+          "git"
+        ],
+        "reason": "Runs the Graphite CLI (gt) and git in the repositories you open"
+      }
+    ]
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.graphite.open",
+        "title": "Open in Graphite",
+        "category": "Graphite",
+        "handler": "frontend",
+        "icon": "git-merge",
+        "access": [
+          "location:read",
+          "location:write",
+          "selection:read",
+          "selection:write"
+        ]
+      },
+      {
+        "id": "example.graphite.refresh",
+        "title": "Refresh",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.create",
+        "title": "Create Branch…",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.modify",
+        "title": "Modify Current Branch…",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.submit",
+        "title": "Submit Stack…",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.sync",
+        "title": "Sync…",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.restack",
+        "title": "Restack Current Stack",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.up",
+        "title": "Up (Check Out Child)",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.down",
+        "title": "Down (Check Out Parent)",
+        "category": "Graphite",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.graphite.undo",
+        "title": "Undo Last Graphite Command",
+        "category": "Graphite",
+        "handler": "frontend"
+      }
+    ],
+    "settings": {
+      "example.graphite.confirmDestructive": {
+        "type": "boolean",
+        "default": true,
+        "title": "Confirm destructive actions",
+        "description": "Ask before deleting or folding branches, aborting a restack and undoing."
+      },
+      "example.graphite.maxDiffLines": {
+        "type": "integer",
+        "minimum": 200,
+        "maximum": 200000,
+        "default": 3000,
+        "title": "Diff lines shown",
+        "description": "Longer diffs are summarised after this many lines."
+      },
+      "example.graphite.networkTimeoutSeconds": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 900,
+        "default": 300,
+        "title": "Network timeout (seconds)",
+        "description": "Submit and sync are stopped after this long."
+      }
+    },
+    "atomo.workbench/tabs": [
+      {
+        "id": "example.graphite.tab",
+        "title": "Graphite",
+        "icon": "git-merge",
+        "command": "example.graphite.open"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "location/context": [
+        {
+          "command": "example.graphite.open",
+          "group": "z_git",
+          "when": "pane.location.scheme == 'file'"
+        }
+      ],
+      "resource/context": [
+        {
+          "command": "example.graphite.open",
+          "group": "z_git",
+          "when": "selection.count == 1 && selection.allFolders && pane.location.scheme == 'file'"
+        }
+      ]
+    },
+    "atomo.workbench/sidebarItems": [
+      {
+        "id": "example.graphite.sidebar",
+        "title": "Graphite",
+        "icon": "git-merge",
+        "command": "example.graphite.open",
+        "resource": "location",
+        "tooltip": "Open the repository of the folder you are in in Graphite"
+      }
+    ],
+    "atomo.workbench/keybindings": [
+      {
+        "command": "example.graphite.refresh",
+        "key": "r",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.create",
+        "key": "c",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.modify",
+        "key": "m",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.submit",
+        "key": "shift+s",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.sync",
+        "key": "y",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.restack",
+        "key": "shift+r",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.up",
+        "key": "u",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.graphite.down",
+        "key": "d",
+        "when": "tab.view == 'example.graphite.tab' && focus.part != 'input' && focus.part != 'palette'"
+      }
+    ]
+  }
+}

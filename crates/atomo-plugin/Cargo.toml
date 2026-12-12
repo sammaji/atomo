@@ -1,0 +1,17 @@
+[package]
+name = "atomo-plugin"
+description = "Rust guest SDK for Atomo WASM plugins: wit-bindgen bindings per world plus blob, HTTP, auth, settings, error and logging helpers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A plugin enables exactly one world: every generated world embeds its
+# component type in the binary, and the component gets the union of them.
+[features]
+thumbnailer = []
+container = []
+vfs-provider = []
+
+[dependencies]
+wit-bindgen = { workspace = true }

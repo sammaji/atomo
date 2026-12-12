@@ -1,0 +1,228 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.keymap-default",
+  "version": "0.1.0",
+  "displayName": "Default Keymap",
+  "description": "Finder-like default keybindings (Ctrl equivalents on Windows and Linux). Declarative only; bindings to commands that are not installed are skipped.",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "contributes": {
+    "atomo.workbench/keymaps": [
+      {
+        "id": "atomo.keymap-default.default",
+        "label": "Default (Finder-like)",
+        "bindings": [
+          {
+            "command": "atomo.workbench.goBack",
+            "key": "alt+left",
+            "mac": "cmd+["
+          },
+          {
+            "command": "atomo.workbench.goForward",
+            "key": "alt+right",
+            "mac": "cmd+]"
+          },
+          {
+            "command": "atomo.workbench.goUp",
+            "key": "alt+up",
+            "mac": "cmd+up"
+          },
+          {
+            "command": "atomo.workbench.goHome",
+            "key": "alt+home",
+            "mac": "cmd+shift+h"
+          },
+          {
+            "command": "atomo.workbench.goTo",
+            "key": "ctrl+g",
+            "mac": "cmd+shift+g"
+          },
+          {
+            "command": "atomo.workbench.focusLocation",
+            "key": "ctrl+l",
+            "mac": "cmd+l"
+          },
+          {
+            "command": "atomo.workbench.newTab",
+            "key": "ctrl+t",
+            "mac": "cmd+t"
+          },
+          {
+            "command": "atomo.workbench.closeTab",
+            "key": "ctrl+w",
+            "mac": "cmd+w"
+          },
+          {
+            "command": "atomo.workbench.reopenClosedTab",
+            "key": "ctrl+shift+t",
+            "mac": "cmd+shift+t"
+          },
+          {
+            "command": "atomo.workbench.nextTab",
+            "key": "ctrl+tab",
+            "mac": "cmd+shift+]"
+          },
+          {
+            "command": "atomo.workbench.previousTab",
+            "key": "ctrl+shift+tab",
+            "mac": "cmd+shift+["
+          },
+          {
+            "command": "atomo.workbench.toggleHidden",
+            "key": "ctrl+h",
+            "mac": "cmd+shift+."
+          },
+          {
+            "command": "atomo.workbench.refresh",
+            "key": "ctrl+r",
+            "mac": "cmd+r"
+          },
+          {
+            "command": "atomo.workbench.refresh",
+            "win": "f5",
+            "linux": "f5"
+          },
+          {
+            "command": "atomo.workbench.selectAll",
+            "key": "ctrl+a",
+            "mac": "cmd+a"
+          },
+          {
+            "command": "atomo.workbench.selectNone",
+            "key": "ctrl+shift+a",
+            "mac": "cmd+alt+a"
+          },
+          {
+            "command": "atomo.workbench.viewAsGrid",
+            "key": "ctrl+1",
+            "mac": "cmd+1"
+          },
+          {
+            "command": "atomo.workbench.viewAsList",
+            "key": "ctrl+2",
+            "mac": "cmd+2"
+          },
+          {
+            "command": "atomo.workbench.toggleSidebar",
+            "key": "ctrl+b",
+            "mac": "cmd+alt+s"
+          },
+          {
+            "command": "atomo.workbench.toggleInspector",
+            "key": "ctrl+i",
+            "mac": "cmd+i"
+          },
+          {
+            "command": "atomo.workbench.togglePanel",
+            "key": "ctrl+j",
+            "mac": "cmd+j"
+          },
+          {
+            "command": "atomo.workbench.copyPath",
+            "key": "ctrl+shift+c",
+            "mac": "cmd+alt+c"
+          },
+          {
+            "command": "atomo.workbench.open",
+            "key": "enter",
+            "mac": "enter",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.workbench.open",
+            "key": "ctrl+o",
+            "mac": "cmd+down"
+          },
+          {
+            "command": "atomo.workbench.open",
+            "mac": "cmd+o"
+          },
+          {
+            "command": "atomo.transfers.rename",
+            "key": "f2",
+            "mac": "enter",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.ops.trash",
+            "key": "delete",
+            "mac": "cmd+backspace",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.ops.copy",
+            "key": "ctrl+c",
+            "mac": "cmd+c",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.ops.cut",
+            "key": "ctrl+x",
+            "mac": "cmd+x",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.transfers.paste",
+            "key": "ctrl+v",
+            "mac": "cmd+v",
+            "when": "focus.part == 'list' && plugin.atomo.ops.clipboard"
+          },
+          {
+            "command": "atomo.ops.undo",
+            "key": "ctrl+z",
+            "mac": "cmd+z",
+            "when": "focus.part != 'input' && plugin.atomo.ops.canUndo"
+          },
+          {
+            "command": "atomo.ops.redo",
+            "key": "ctrl+y",
+            "mac": "cmd+shift+z",
+            "when": "focus.part != 'input' && plugin.atomo.ops.canRedo"
+          },
+          {
+            "command": "atomo.transfers.newFolder",
+            "key": "ctrl+shift+n",
+            "mac": "cmd+shift+n"
+          },
+          {
+            "command": "atomo.preview.quickLook",
+            "key": "space",
+            "mac": "space",
+            "when": "focus.part == 'list'"
+          },
+          {
+            "command": "atomo.palette.show",
+            "key": "ctrl+k",
+            "mac": "cmd+k"
+          },
+          {
+            "command": "atomo.palette.show",
+            "key": "ctrl+shift+p",
+            "mac": "cmd+shift+p",
+            "args": {
+              "prefix": ">"
+            }
+          },
+          {
+            "command": "atomo.palette.goToFolder",
+            "key": "ctrl+p",
+            "mac": "cmd+p"
+          },
+          {
+            "command": "atomo.settings-ui.show",
+            "key": "ctrl+,",
+            "mac": "cmd+,"
+          },
+          {
+            "command": "atomo.plugins-ui.show",
+            "key": "ctrl+shift+x",
+            "mac": "cmd+shift+x"
+          }
+        ]
+      }
+    ]
+  }
+}

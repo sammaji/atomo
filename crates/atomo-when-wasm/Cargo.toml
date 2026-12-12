@@ -1,0 +1,14 @@
+[package]
+name = "atomo-when-wasm"
+description = "atomo-when compiled for the shell (wasm32-unknown-unknown, raw C ABI, no wasm-bindgen)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atomo-when.workspace = true
+serde_json.workspace = true

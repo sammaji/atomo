@@ -1,0 +1,292 @@
+{
+  "manifestVersion": 1,
+  "id": "example.git",
+  "version": "0.1.0",
+  "displayName": "Git (example)",
+  "description": "A lazygit-style Git UI in a tab: stage files, hunks and lines, commit, switch and manage branches, browse history, stash, and fetch, pull and push. A sandboxed plugin that runs git through the exec API.",
+  "publisher": "example",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "sandbox",
+    "module": "frontend/index.js"
+  },
+  "dependencies": {
+    "atomo.exec": "^0.1.0"
+  },
+  "permissions": {
+    "required": [
+      {
+        "id": "exec",
+        "binaries": [
+          "git"
+        ],
+        "reason": "Runs git in the repositories you open"
+      }
+    ]
+  },
+  "contributes": {
+    "commands": [
+      {
+        "id": "example.git.open",
+        "title": "Open in Git UI",
+        "category": "Git",
+        "handler": "frontend",
+        "icon": "git-branch",
+        "access": [
+          "location:read",
+          "location:write",
+          "selection:read",
+          "selection:write"
+        ]
+      },
+      {
+        "id": "example.git.refresh",
+        "title": "Refresh",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.toggleStage",
+        "title": "Stage or Unstage Selected File",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.stageAll",
+        "title": "Stage All Changes",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.unstageAll",
+        "title": "Unstage All Changes",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.commit",
+        "title": "Commit Staged Changes",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.commitDialog",
+        "title": "Commit…",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.fetch",
+        "title": "Fetch",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.pull",
+        "title": "Pull",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.push",
+        "title": "Push",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.stash",
+        "title": "Stash Changes…",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.newBranch",
+        "title": "New Branch…",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.panel1",
+        "title": "Show Files",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.panel2",
+        "title": "Show Branches",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.panel3",
+        "title": "Show Commits",
+        "category": "Git",
+        "handler": "frontend"
+      },
+      {
+        "id": "example.git.panel4",
+        "title": "Show Stashes",
+        "category": "Git",
+        "handler": "frontend"
+      }
+    ],
+    "settings": {
+      "example.git.diffMode": {
+        "type": "string",
+        "enum": [
+          "unified",
+          "split"
+        ],
+        "default": "unified",
+        "title": "Diff layout",
+        "description": "How diffs are shown at first: unified, or side by side."
+      },
+      "example.git.commitsPerPage": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 2000,
+        "default": 100,
+        "title": "Commits per page",
+        "description": "How many commits the history loads at a time."
+      },
+      "example.git.confirmDestructive": {
+        "type": "boolean",
+        "default": true,
+        "title": "Confirm destructive actions",
+        "description": "Ask before discarding changes, deleting files or branches, dropping stashes and aborting merges."
+      },
+      "example.git.showUntracked": {
+        "type": "boolean",
+        "default": true,
+        "title": "Show untracked files",
+        "description": "List untracked files (and include them when stashing)."
+      },
+      "example.git.fileTree": {
+        "type": "boolean",
+        "default": false,
+        "title": "Show files as a tree",
+        "description": "Group changed files by folder instead of a flat list."
+      },
+      "example.git.maxDiffLines": {
+        "type": "integer",
+        "minimum": 200,
+        "maximum": 200000,
+        "default": 3000,
+        "title": "Diff lines shown at first",
+        "description": "Longer diffs are cut at a hunk boundary, with Show More to see the rest."
+      },
+      "example.git.networkTimeoutSeconds": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 600,
+        "default": 120,
+        "title": "Network timeout (seconds)",
+        "description": "Fetch, pull and push are stopped after this long."
+      }
+    },
+    "atomo.workbench/tabs": [
+      {
+        "id": "example.git.tab",
+        "title": "Git",
+        "icon": "git-branch",
+        "command": "example.git.open"
+      }
+    ],
+    "atomo.workbench/menus": {
+      "location/context": [
+        {
+          "command": "example.git.open",
+          "group": "z_git",
+          "when": "pane.location.scheme == 'file'"
+        }
+      ],
+      "resource/context": [
+        {
+          "command": "example.git.open",
+          "group": "z_git",
+          "when": "selection.count == 1 && selection.allFolders && pane.location.scheme == 'file'"
+        }
+      ]
+    },
+    "atomo.workbench/keybindings": [
+      {
+        "command": "example.git.refresh",
+        "key": "r",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.toggleStage",
+        "key": "space",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.stageAll",
+        "key": "a",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.unstageAll",
+        "key": "shift+a",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.commitDialog",
+        "key": "c",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.fetch",
+        "key": "f",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.pull",
+        "key": "p",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.push",
+        "key": "shift+p",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.stash",
+        "key": "s",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.newBranch",
+        "key": "n",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.panel1",
+        "key": "1",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.panel2",
+        "key": "2",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.panel3",
+        "key": "3",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.panel4",
+        "key": "4",
+        "when": "tab.view == 'example.git.tab' && focus.part != 'input' && focus.part != 'palette'"
+      },
+      {
+        "command": "example.git.commit",
+        "key": "mod+enter",
+        "when": "tab.view == 'example.git.tab'"
+      }
+    ]
+  }
+}

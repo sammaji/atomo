@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "atomo.inspector",
+  "version": "0.1.0",
+  "displayName": "Inspector",
+  "description": "Inspector sections for the selection: info (properties, multi-selection summary, current folder) and Open With. Other plugins add sections as atomo.workbench/views in the `inspector` slot, ordered between Preview (10), Info (20) and Open With (80).",
+  "publisher": "atomo",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "atomo": "^0.1.0"
+  },
+  "frontend": {
+    "runtime": "in-realm",
+    "module": "frontend/index.tsx"
+  },
+  "contributes": {
+    "atomo.workbench/views": [
+      {
+        "id": "atomo.inspector.info",
+        "title": "Info",
+        "slot": "inspector",
+        "order": 20,
+        "icon": "info",
+        "when": "workbench.inspectorVisible && tab.kind == 'location'"
+      },
+      {
+        "id": "atomo.inspector.openWith",
+        "title": "Open With",
+        "slot": "inspector",
+        "order": 80,
+        "icon": "external",
+        "when": "workbench.inspectorVisible && selection.count == 1 && selection.allFiles && pane.location.scheme == 'file'"
+      }
+    ]
+  }
+}

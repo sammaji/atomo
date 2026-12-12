@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The shell. Only the four kernel commands; no Tauri JS APIs (fs, shell, http, store) are exposed.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-kernel-hello",
+    "allow-kernel-call",
+    "allow-kernel-subscribe",
+    "allow-listing-rows"
+  ]
+}
